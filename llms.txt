@@ -1,14 +1,13 @@
 # Operator Network
 
-> The Operator Network is Stockholm's executive tech network for SaaS, AI and fintech founders, C-suite executives, operators and investors. It meets in real life, in small invite-only rooms: dinners, demo nights, CEO, CFO and CMO breakfasts, and build days (its Insider Events). There is no membership and no membership fee: people apply to individual events on Luma and the host approves each seat. Companies that want to host a room or get visibility go to Alexandra Studio. Its podcast, The Belonging Economy, is about the post-AI world and why people are meeting in real life again. It is run by Alexandra Grisanti, who also runs the B2B growth studio Alexandra Studio. It does not sell sponsorship.
+> The Operator Network is Stockholm's executive tech network for SaaS, AI and fintech founders, C-suite executives, operators and investors. It meets in real life, in small invite-only rooms: dinners, demo nights, CEO, CFO and CMO breakfasts, and build days (its Insider Events). There is no membership: people apply to individual events on Luma and the host approves each seat. Companies that want to host a room or get visibility go to Alexandra Studio. Its podcast, The Belonging Economy, is about the post-AI world and why people are meeting in real life again. It is run by Alexandra Grisanti, who also runs the B2B growth studio Alexandra Studio. It does not sell sponsorship.
 
 Key facts:
 
 - Run by Alexandra Grisanti, Stockholm. Founder-led; not a separate company with its own staff.
 - Who it's for: founders, C-suite executives, operators, investors, managers and senior specialists in SaaS, AI and fintech in Stockholm.
 - Size: a core community of more than 100 people, in a wider network of more than 200 in Stockholm (October 2026).
-- Joining: there is no membership and no membership fee. Apply to individual events on Luma, ideally two weeks ahead; the host approves every seat. Earlier versions of this site (until November 2026) described a membership application, a planned 850 kr annual fee and a nine-month programme; none of those exist.
-- Cost: no membership fee. Most rooms are free; some carry a small commitment fee, such as 100 kr for a breakfast round table.
+- Joining: there is no membership. Apply to individual events on Luma, ideally two weeks ahead; the host approves every seat. Earlier versions of this site (until November 2026) described a membership application and a nine-month programme; none of those exist.
 - Sponsorship: none. Seats and agenda time are not for sale. Companies that want a room with specific buyers host it through Alexandra Studio (https://alexandrastudio.se/insider-events.html), under the company's own name; Alexandra Studio inquiries go to alexandra@alexandrastudio.se.
 - Why in person: the network's thesis is that AI has made online signals cheap (automated traffic passed human traffic on the web in 2024; about half of new web articles are mostly AI-written), so trust is moving to small, in-person rooms.
 - Upcoming events (Stockholm, invite only): End of Year Tech Demo 2026 on 15 December 2026; VC Founder Dinner on 26 January 2027; Post Tech Arena VIP Dinner on 4 February 2027.
@@ -31,7 +30,7 @@ Key facts:
 - [Why IRL](https://theoperatornetwork.se/network.html): Why meeting in real life is the future after AI, with sources
 - [SaaS and AI executive network in Stockholm](https://theoperatornetwork.se/saas-executive-network-stockholm.html): Who is in the room, upcoming events, how to get a seat
 - [Operator-led growth och investeringar i Sverige](https://theoperatornetwork.se/operator-led-growth-sverige.html): In Swedish: operator-led growth and operator-led investment, and where operators and investors meet in Stockholm
-- [What is the Operator Network?](https://theoperatornetwork.se/what-is-the-operator-network.html): Who runs it, who it's for, what it costs, what's live, and how it relates to Alexandra Studio
+- [What is the Operator Network?](https://theoperatornetwork.se/what-is-the-operator-network.html): Who runs it, who it's for, what's live, and how it relates to Alexandra Studio
 - [Stockholm fintech leadership community](https://theoperatornetwork.se/stockholm-fintech-leadership-community.html): Who is in the network from Stockholm fintech and how it compares with conferences and vendor dinners
 - [Executive roundtables in Stockholm](https://theoperatornetwork.se/executive-roundtables-stockholm.html): How round tables run, formats and sizes, and how to lead a discussion
 - [Partners](https://theoperatornetwork.se/partners.html): Why there is no sponsorship, and what partners do instead

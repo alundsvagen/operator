@@ -111,7 +111,8 @@ def head(title, desc, path, ld, css=(), og_image=OG_DEFAULT, preconnect=(), dire
 
 
 def tail(scripts=(), directory=True):
-    s = '\n'.join(f'<script src="{_asset(x)}" defer></script>' for x in (('/home.js',) if directory else ()) + tuple(scripts))
+    fix = _asset if directory else (lambda x: x)
+    s = '\n'.join(f'<script src="{fix(x)}" defer></script>' for x in (('/home.js',) if directory else ()) + tuple(scripts))
     return f'''
 {FOOTER}
 

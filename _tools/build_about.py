@@ -51,10 +51,10 @@ def band(kind, photos, caption=''):
 
 def build():
     path = '/about.html'
-    title = 'About: Why We Asked You | Operator Network'
-    desc = ('You were invited to speak on an Operator Network podcast. Why your perspective is needed in the industry, '
-            'what visibility does for you and your company, and how it works.')
-    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Why we asked you", "url": SITE + path,
+    title = 'About: We Ask Industry Leaders | Operator Network'
+    desc = ('We ask industry leaders to speak on the Operator Network podcasts: authentic people with a point of view. '
+            'Why their perspective is needed, what visibility does for them and their company, and how it works.')
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "We ask industry leaders", "url": SITE + path,
           "description": desc, "publisher": {"@type": "Organization", "name": "Operator Network", "url": SITE + "/"}}
     names = ''.join(f'<li>{E(g["name"].strip())}<span>{E(g["company"])}</span></li>' for g in GUESTS)
     page = head(title, desc, path, ld, directory=False).replace('</head>', '<link rel="stylesheet" href="/articles.css">\n' + CSS + '\n</head>') \
@@ -71,8 +71,8 @@ def build():
     </nav>
     <header class="post-head">
       <p class="post-kicker">About</p>
-      <h1>You were asked for a reason</h1>
-      <p class="post-dek">If an invitation to one of our podcasts brought you here, this page is for you. It explains why we asked you in particular, why what you know matters beyond your own team, and what saying yes does for you and for your company.</p>
+      <h1>We ask industry leaders</h1>
+      <p class="post-dek">This is for authentic people with a point of view: the practitioners who know how their field really works. Here is who we invite, why their perspective matters beyond their own team, and what speaking does for them and for their company.</p>
       <p class="post-meta">
         <span>By <strong>Alexandra Grisanti</strong>, host</span>
         <span>Updated <time datetime="2026-12-20">20 December 2026</time></span>
@@ -86,19 +86,19 @@ def build():
   <div class="post-wrap">
     <section class="post-answer" aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
-      <p>You do the work that others only write about. You know how the rules play out on an ordinary Tuesday, in a real organisation, with real customers and real consequences. That knowledge rarely leaves the building, and the industry is poorer for it.</p>
-      <p>One conversation on the record puts your perspective in front of <strong>{TOTAL:,} subscribers</strong> across Nordic finance and B2B, almost all of them on a work email. It takes about half an hour, there is no sales pitch, and you'll know exactly who else is in the conversation before you say yes.</p>
+      <p>Our guests do the work that others only write about. They know how the rules play out on an ordinary Tuesday, in a real organisation, with real customers and real consequences. That knowledge rarely leaves the building, and the industry is poorer for it.</p>
+      <p>One conversation on the record puts a leader\u2019s perspective in front of <strong>{TOTAL:,} subscribers</strong> across Nordic finance and B2B, almost all of them on a work email. It takes about half an hour, there is no sales pitch, and every guest knows who else is in the conversation before saying yes.</p>
     </section>
   </div>
 
   <div class="post-wrap post-body">
 
-    <h2 id="why-you">Why we asked you</h2>
+    <h2 id="who-we-ask">Who we ask</h2>
     <p>We don't invite people because of their follower count. We invite the people their peers call when something is hard: the ones who have built the process, defended it in front of a regulator and rebuilt it when the rules changed.</p>
     <p>Think of anti-money laundering. Regulation moves faster than any handbook, and every institution reads it a little differently. The people who know what actually works, what the guidance means in practice and where the real risks hide are the heads of AML, compliance, risk and fraud who live with it every day. Their peers rarely get to hear them think out loud. That is the conversation we want to record.</p>
-    <p>The same is true for the engineer who has scaled a payments platform, the product lead who launched in three markets, the founder who has been through the hard version of a funding round. If you were asked, it's because someone looked at the topic and thought of you first.</p>
+    <p>The same is true for the engineer who has scaled a payments platform, the product lead who launched in three markets, the founder who has been through the hard version of a funding round. When we choose a topic, we ask the person the field would think of first.</p>
 
-    <p class="about-quote">Your experience is the industry's knowledge. Most of it has never been written down.</p>
+    <p class="about-quote">A leader\u2019s experience is the industry\u2019s knowledge. Most of it has never been written down.</p>
 
   </div>
 
@@ -108,14 +108,14 @@ def build():
 
     <h2 id="why-now">Why it matters now</h2>
     <p>Feeds are filling up with automated, generic content. Anyone can publish a polished post about regulation in seconds. What nobody can generate is judgment earned over years in the job, and readers can tell the difference. The voices people trust in 2027 will be the practitioners who were willing to speak plainly.</p>
-    <p>Your field also needs people who carry it forward. The next generation of AML analysts, risk managers and product leads learns from people like you. A podcast episode is a way of passing on what you know to people you'll never meet, and of being the person someone remembers when they are stuck.</p>
+    <p>Every field also needs people who carry it forward. The next generation of AML analysts, risk managers and product leads learns from today\u2019s leaders. An episode passes that knowledge on to people the speaker will never meet, and makes them the person someone remembers when they are stuck.</p>
 
-    <h2 id="for-you">What it does for you</h2>
+    <h2 id="for-leaders">What it does for the leader</h2>
     <ul>
-      <li><strong>Your name next to your expertise.</strong> A recorded conversation is lasting proof of how you think, in a way a CV or job title can't show.</li>
-      <li><strong>Peers who know your view before they meet you.</strong> The next conference panel, advisory seat or hard conversation starts from respect.</li>
-      <li><strong>Something you can share.</strong> The episode and articles are yours to post, send and point to.</li>
-      <li><strong>Good company.</strong> You join a guest list of operators, founders and executives from across Nordic and European finance.</li>
+      <li><strong>A name next to the expertise.</strong> A recorded conversation is lasting proof of how someone thinks, in a way a CV or job title can\u2019t show.</li>
+      <li><strong>Peers who know their view before they meet.</strong> The next conference panel, advisory seat or hard conversation starts from respect.</li>
+      <li><strong>Something to share.</strong> The episode and articles are theirs to post, send and point to.</li>
+      <li><strong>Good company.</strong> A place on a guest list of operators, founders and executives from across Nordic and European finance.</li>
     </ul>
 
   </div>
@@ -124,17 +124,17 @@ def build():
 
   <div class="post-wrap post-body">
 
-    <h2 id="for-your-company">What it does for your company</h2>
+    <h2 id="for-the-company">What it does for their company</h2>
     <p>When an expert speaks openly about their field, it reflects on the organisation behind them.</p>
     <ul>
       <li><strong>Talent.</strong> Skilled people want to work where the thinking is sharp. Hearing a head of function speak clearly about hard problems is one of the strongest signals a candidate gets.</li>
       <li><strong>Trust.</strong> Customers, partners and regulators trust organisations whose people explain their thinking in public, not only in documents.</li>
       <li><strong>A human face.</strong> Behind every compliant, careful company there are people who care. An honest conversation shows that better than a brand campaign.</li>
-      <li><strong>Leadership in the field.</strong> Your company becomes associated with the conversation about where your field is going, not just with following it.</li>
+      <li><strong>Leadership in the field.</strong> The company becomes associated with the conversation about where its field is going, not just with following it.</li>
     </ul>
 
-    <h2 id="who-listens">Who will hear you</h2>
-    <p>The two shows reach {TOTAL:,} subscribers. Stockholm Growth &amp; Fintech alone is read by <strong>193 people at 53 banks</strong>, including 89 at Nordic and Baltic banks, and 96% of subscribers use a work email address. These are your peers, your future colleagues and the people who will cite you.</p>
+    <h2 id="who-listens">Who listens</h2>
+    <p>The two shows reach {TOTAL:,} subscribers. Stockholm Growth &amp; Fintech alone is read by <strong>193 people at 53 banks</strong>, including 89 at Nordic and Baltic banks, and 96% of subscribers use a work email address. They are our guests\u2019 peers, future colleagues and the people who will cite them.</p>
     <div class="post-stats">
       <div class="post-stat"><b>{TOTAL:,}</b><span>subscribers across two shows</span></div>
       <div class="post-stat"><b>193</b><span>readers at 53 banks</span></div>
@@ -143,7 +143,7 @@ def build():
     </div>
     <p style="font-size:.9rem;color:#737373">Counted from the Substack subscriber exports, 7 December 2026.</p>
 
-    <h2 id="company">The company you'd keep</h2>
+    <h2 id="company">In good company</h2>
     <p>Recent guests on the list:</p>
     <ul class="about-names">{names}</ul>
     <p><a href="/guests/">See the full Guest List</a></p>
@@ -156,16 +156,16 @@ def build():
 
     <h2 id="how">How it works</h2>
     <div class="post-split">
-      <div><span class="tag">01</span><h3>A topic you care about</h3><p>We pick something from your world that you'd want to talk about anyway.</p></div>
-      <div><span class="tag">02</span><h3>No surprises</h3><p>You know who else is in the conversation before you say yes. Everyone is named in the invitation.</p></div>
+      <div><span class="tag">01</span><h3>A topic they care about</h3><p>We pick something from the guest\u2019s world that they would want to talk about anyway.</p></div>
+      <div><span class="tag">02</span><h3>No surprises</h3><p>Every guest knows who else is in the conversation before saying yes. Everyone is named in the invitation.</p></div>
       <div><span class="tag">03</span><h3>About 30 minutes</h3><p>A real conversation, recorded in Stockholm. Stories and opinions, not slides.</p></div>
       <div><span class="tag">04</span><h3>No sales pitch</h3><p>Nobody pitches on the show. And anyone can say no, at any point.</p></div>
     </div>
-    <p>The podcasts are produced by <a href="https://alexandrastudio.se/">Alexandra Studio</a> and supported by companies who join episodes as named guests. If a company is part of your episode, it will be in your invitation.</p>
+    <p>The podcasts are produced by <a href="https://alexandrastudio.se/">Alexandra Studio</a> and supported by companies who join episodes as named guests. If a company is part of an episode, it is named in the invitation.</p>
 
     <div class="post-callout is-dark">
-      <h3>Someone once explained the job to you</h3>
-      <p>A manager who took the time, a colleague who shared the shortcut, a speaker whose talk changed how you saw the work. This is your chance to be that person for someone else.</p>
+      <h3>Every expert was taught by someone</h3>
+      <p>A manager who took the time, a colleague who shared the shortcut, a speaker whose talk changed how they saw the work. Our guests are the people who now give that back.</p>
       <div class="about-cta">
         <a class="light" href="{YES}">Yes, I'd like to join</a>
         <a class="line" style="color:#fff;border-color:rgba(255,255,255,.5)" href="/finance-podcast.html">Listen to The Finance Podcast</a>

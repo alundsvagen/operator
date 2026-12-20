@@ -35,6 +35,7 @@ Key facts:
 
 ## Guests and directory
 
+- [About: why we asked you](https://theoperatornetwork.se/about.html): For invited podcast guests: why their perspective matters, what visibility does for them and their company, and how it works
 - [The Finance Podcast](https://theoperatornetwork.se/finance-podcast.html): Stockholm Growth & Fintech: media kit, guest list and articles
 - [The SME Podcast](https://theoperatornetwork.se/sme-podcast.html): The Belonging Economy: media kit, guest list and articles
 

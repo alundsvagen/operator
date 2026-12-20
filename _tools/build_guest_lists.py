@@ -83,7 +83,7 @@ WALL = [
 STORIES = [
     ('Industry Authority', 'The best people want to work where the ideas are',
      'When your leaders and specialists share what they know in public, candidates see a company that is ahead of its market, and a place worth building a career.',
-     '/img/town-hall/talk-moonrise.webp', 'A speaker presenting to the room at the End of Year Town Hall', '/guests/', 'Meet the guests'),
+     '/img/town-hall/selfie.webp', 'Guests smiling together at the End of Year Town Hall', '/guests/', 'Meet the guests'),
     ('Employee Advocacy', 'Every employee has a voice worth hearing',
      'Engineers, product managers and analysts know things your executives don\u2019t. Giving them a stage grows their careers and gives your company a human face, one post or episode at a time.',
      '/img/town-hall/talk-epiminds.webp', 'A product speaker presenting at the End of Year Town Hall', '/finance-podcast.html', 'Listen to the podcasts'),

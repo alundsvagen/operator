@@ -11,6 +11,7 @@ Run LAST, after the other builders, from the repo root:
     python3 _tools/build_guest_lists.py
     python3 _tools/build_database.py
     python3 _tools/build_media.py
+    python3 _tools/build_about.py
     python3 _tools/build_chrome.py
 Styles: /news.css.
 """
@@ -61,7 +62,7 @@ def masthead():
         <a href="/trending.html">Company Directory</a>
         <a href="/finance-podcast.html">The Finance Podcast</a>
         <a href="/sme-podcast.html">The SME Podcast</a>
-        <a href="/guests/">Guests</a>
+        <a href="/about.html">About</a>
       </nav>
     </div>
   </div>
@@ -97,8 +98,8 @@ def rail(path):
 
 def current(mast, rel):
     """Mark the nav link for the section this page belongs to."""
-    if rel.startswith('guests/'):
-        href = '/guests/'
+    if rel == 'about.html':
+        href = '/about.html'
     elif rel == 'trending.html' or rel.startswith(('fintech-company/', 'fintech-companies/')) or rel == 'fintech-awards.html':
         href = '/trending.html'
     elif rel in ('finance-podcast.html', 'sme-podcast.html'):

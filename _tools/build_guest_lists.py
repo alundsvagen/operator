@@ -198,8 +198,11 @@ def numbers(items):
 
 def home_numbers():
     work = next((v for s in SHOWS.values() for v, l in s.get('stats', []) if 'work email' in l), '')
-    items = [(str(n_guests()), 'guests on the record'), (f'{total_subscribers():,}', 'subscribers across two shows'),
-             (str(len(TOPICS)), 'topics covered')]
+    banks = next((v for s in SHOWS.values() for v, l in s.get('stats', []) if 'banks' in l), '')
+    items = [(f'{total_subscribers():,}', 'subscribers across two shows')]
+    if banks:
+        items.append((banks, 'readers at 53 banks'))
+    items.append((str(len(TOPICS)), 'topics covered'))
     if work:
         items.append((work, 'of subscribers on a work email'))
     return items
@@ -219,7 +222,7 @@ def podcasts():
         <p class="n-kicker mute">{TAB[slug]}</p>
         <a class="n-hover" href="/{PAGE[slug]}"><h3 class="n-h2" style="margin-top:6px">{E(SHORT[slug])}</h3></a>
         <p class="n-dek" style="margin-top:6px">{E(s["dek"])}</p>
-        <table class="n-table"><tbody>{rows}<tr><td>Guests so far</td><td>{len(s["guests"])}</td></tr></tbody></table>
+        <table class="n-table"><tbody>{rows}</tbody></table>
         <p class="n-cap">Counted from the Substack subscriber export, {E(STATS_DATE)}.</p>
       </div>''')
     return '<div class="n-shows">\n' + '\n'.join(cols) + '\n    </div>'
@@ -366,13 +369,13 @@ def build_show(slug, show):
     path = f'/guests/{slug}.html'
     companies = list(dict.fromkeys(clean(g['company']) for g in show['guests'] if g.get('company')))
     title = f'The Guest List: {show["show"]} | Operator Network'
-    desc = (f'Everyone who has been a guest on the {show["show"]}, newest first: {len(rows)} guests '
+    desc = (f'Everyone who has been a guest on the {show["show"]}, newest first, with guests '
             f'from companies like {", ".join(companies[:3])}.')
     other = next(k for k in SHOWS if k != slug)
     btns = (f'<a class="n-btn" href="{E(show["listen_url"])}" target="_blank" rel="noopener">Listen on Substack</a>'
             f'<a class="n-btn line" href="/guests/">All guests</a>'
             f'<a class="n-btn line" href="/guests/{other}.html">{E(SHORT[other])}</a>')
-    nums = [(str(len(rows)), 'guests so far')] + [tuple(x) for x in show.get('stats', [])[:3]]
+    nums = [tuple(x) for x in show.get('stats', [])]
     body = f'''<div class="n-wrap">
 {top(E(show["show"]), 'The Guest List', E(show["dek"]) + ' Everyone who has taken a seat at the table, newest first.', btns)}
   {numbers(nums)}
@@ -390,7 +393,7 @@ def build_index():
     path = '/guests/'
     title = 'The Guest List: Operator Network Podcasts | Operator Network'
     desc = (f'The B2B founders, executives and operators who have been guests on the Operator Network podcasts, '
-            f'Stockholm Growth and Fintech and The Belonging Economy. {len(rows)} guests, newest first.')
+            f'Stockholm Growth and Fintech and The Belonging Economy, newest first.')
     btns = (f'<a class="n-btn" href="{SUGGEST}" target="_blank" rel="noopener">Suggest a guest</a>'
             + ''.join(f'<a class="n-btn line" href="/guests/{s}.html">{E(SHORT[s])}</a>' for s in SHOWS))
     body = f'''<div class="n-wrap">

@@ -28,7 +28,7 @@ def _rootify(block):
     return re.sub(r'href="(?!https?:|/|#|mailto:)([^"]+)"', r'href="/\1"', block)
 
 
-HEADER = _rootify(re.search(r'<header class="sticky.*?</header>', INDEX, re.S).group(0))
+HEADER = _rootify(re.search(r'<header class="mast">.*?</header>', INDEX, re.S).group(0))
 FOOTER = _rootify(re.search(r'<footer.*?</footer>', INDEX, re.S).group(0))
 FAVICON = re.search(r'<link rel="icon"[^>]+>', INDEX).group(0)
 PAGE_SCRIPT = re.search(r'<script>\s*document\.addEventListener\(.DOMContentLoaded.*?</script>', INDEX, re.S).group(0)
@@ -54,7 +54,7 @@ def localize(page):
 def header(current=None):
     h = HEADER
     if current:
-        h = h.replace(f'href="{current}" class="nav-link"', f'href="{current}" class="nav-link" aria-current="page"', 1)
+        h = h.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">', 1)
     return h
 
 
@@ -100,6 +100,8 @@ def head(title, desc, path, ld, css=(), og_image=OG_DEFAULT, preconnect=(), dire
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/news.css">
 {pre}
 {links}
 <link rel="stylesheet" href="/site.css">

@@ -10,16 +10,14 @@ Key facts:
 - Joining: join the membership (https://form.fillout.com/t/8Kw4Rm7shNus), or apply to individual events on Luma, ideally two weeks ahead; the host approves every seat. Event notifications: https://form.fillout.com/t/6ToGZDew52us.
 - Produced by Alexandra Studio and supported by companies who join as named guests. Companies that want a room with specific buyers host it through Alexandra Studio (https://alexandrastudio.se/insider-events.html), under the company's own name; Alexandra Studio inquiries go to alexandra@alexandrastudio.se.
 - Why in person: the network's thesis is that AI has made online signals cheap (automated traffic passed human traffic on the web in 2024; about half of new web articles are mostly AI-written), so trust is moving to small, in-person rooms.
-- Upcoming events (Stockholm, invite only): End of Year Tech Demo 2026 on 15 December 2026; VC Founder Dinner on 26 January 2027; Post Tech Arena VIP Dinner on 4 February 2027.
+- Past events (Stockholm): End of Year Town Hall at BDO on 15 December 2026; Embedded Finance Build Day on 25 August 2026; CEO + CFO Breakfast on 4 September 2026.
 - Flagship past event: Embedded Finance Build Day, 25 August 2026, A House, Slussen, Stockholm: 44 builders, 15 teams, 15 working prototypes, 26 companies, with APIs from Open Payments and Zwapgrid and mentors from Danske Bank, Worldline and Froda.
 - Publications: Stockholm Growth & Fintech newsletter (1,215 subscribers on 22 October 2026, 94% on work email, 193 readers at 53 banks), where speaker calls and event invitations go out; The Belonging Economy, the Operator Network's newsletter and podcast on growth, community and SME journeys after AI, hosting community leaders, growth thought leaders and SME founders (470 subscribers on 24 November 2026, 97% on work email, 62% opened an issue in the last 30 days).
 
 ## Events
 
-- [Insider Events](https://theoperatornetwork.se/events.html): Upcoming and past Operator Network events, how to apply, and how to register interest
+- [Insider Events](https://theoperatornetwork.se/events.html): Past Operator Network events (It Happened), and how to register interest
 - [End of Year Tech Demo 2026](https://theoperatornetwork.se/end-of-year-tech-demo-2026.html): Invite-only demo night, 15 December 2026, Stockholm
-- [VC Founder Dinner](https://theoperatornetwork.se/vc-founder-dinner-stockholm.html): Founders with investors and operators who now invest, 26 January 2027, Stockholm
-- [Post Tech Arena VIP Dinner](https://theoperatornetwork.se/post-tech-arena-vip-dinner.html): Seated dinner after Tech Arena, 4 February 2027, Stockholm
 - [Embedded Finance Build Day](https://theoperatornetwork.se/build-day.html): The 25 August 2026 bank hackathon, jury and problem set
 - [CFO round table breakfast](https://theoperatornetwork.se/cfo-breakfast.html): Held 4 September 2026 at Embassy House
 - [Operator Network events calendar on Luma](https://luma.com/operatornetwork): Upcoming events; follow it to hear about new ones

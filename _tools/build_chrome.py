@@ -87,7 +87,7 @@ def rail(path):
     return f'''<!-- ARTICLES:START (built by _tools/build_chrome.py) -->
 <aside class="n-rail" aria-labelledby="rail-title">
   <div class="n-wrap">
-    <div class="n-sec"><h2 id="rail-title">Read</h2><a class="n-meta n-link" href="/media.html#articles">All articles</a></div>
+    <div class="n-sec"><h2 id="rail-title">Read</h2><a class="n-meta n-link" href="/media.html">All articles</a></div>
     <div class="n-rail-grid">{cards}</div>
   </div>
 </aside>

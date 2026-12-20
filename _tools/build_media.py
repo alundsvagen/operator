@@ -1,140 +1,119 @@
 #!/usr/bin/env python3
-"""Builds media.html: the Operator Network's podcasts, newsletters and guest lists.
+"""Builds media.html: two tabs, one per podcast.
 
-Run from the repo root:   python3 _tools/build_media.py
-Tiles and photos are the lists below; the tile styles live in site.css.
+  The Finance Podcast   Stockholm Growth & Fintech   (media.html#finance)
+  The SME Podcast       The Belonging Economy        (media.html#sme)
+
+Each tab has the show's media kit numbers, its guest list and its articles.
+Data comes from _tools/data/guests.json and _tools/data/articles.json.
+Run from the repo root:   python3 _tools/build_media.py   (then build_chrome.py)
 """
-import datetime, json
 from site_chrome import ROOT, SITE, E, head, header, tail
+from build_guest_lists import (SHOWS, ARTICLES, ASHOW, MEM, SUGGEST, STATS_DATE, guest_list, numbers, sec,
+                               art_img, art_date)
 
-ARTICLES = sorted(json.loads((ROOT / '_tools' / 'data' / 'articles.json').read_text(encoding='utf-8')), key=lambda a: a['date'], reverse=True)
-ASHOW = {'sgf': 'Stockholm Growth & Fintech', 'be': 'The Belonging Economy'}
-
-
-def articles_html():
-    out = []
-    for code, name in ASHOW.items():
-        cards = ''
-        for a in [x for x in ARTICLES if x['show'] == code]:
-            d = datetime.date.fromisoformat(a['date'])
-            img = (f'<img class="n-img" src="{E(a["image"])}" alt="" loading="lazy" decoding="async">' if a.get('image')
-                   else f'<div class="n-noimg"><span>{E(name)}</span></div>')
-            cards += (f'<a class="n-hover n-art" href="{E(a["url"])}" target="_blank" rel="noopener">{img}'
-                      f'<h3 class="n-h3" style="margin-top:10px">{E(a["title"])}</h3>'
-                      f'<p class="n-dek" style="font-size:15px;margin-top:4px">{E(a["dek"])}</p>'
-                      f'<p class="n-meta" style="margin-top:6px">{d.day} {d:%B %Y}</p></a>')
-        out.append(f'<div class="n-sec"><h2>{E(name)}</h2><span class="n-meta">{sum(1 for x in ARTICLES if x["show"] == code)} articles</span></div>'
-                   f'<div class="n-rail-grid">{cards}</div>')
-    return '\n'.join(out)
-
-
-MEM = 'https://form.fillout.com/t/8Kw4Rm7shNus'
-CL = 'https://res.cloudinary.com/dxhph3qls/image/upload/'
-ARR = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
-       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/>'
-       '<polyline points="12 5 19 12 12 19"/></svg>')
-
-# (link, image, alt, kicker, title, blurb, external)
-TILES = [
-    ('/belonging-economy-podcast.html', '/img/stage-speaker.webp', 'The host speaking on stage with a microphone',
-     'Podcast', 'The Belonging Economy', 'Growth, community and SME journeys after AI, recorded in Stockholm.', False),
-    ('/stockholm-growth-fintech-newsletter.html', '/img/magazine-feature.webp', 'A printed magazine feature open on a table',
-     'Newsletter &amp; podcast', 'Stockholm Growth and Fintech', 'Fintech growth, regulation and go-to-market for Nordic finance.', False),
-    ('/guests/', '/img/stage-panel.webp', 'Two guests in conversation on stage',
-     'The podcasts', 'The Guest List', 'Everyone who has taken a seat at the table, newest first.', False),
-    ('https://belongingeconomy.substack.com/', '/img/room-listening.webp', 'Guests listening during a talk',
-     'Listen', 'The Belonging Economy on Substack', 'Every episode and article, free to subscribe.', True),
-    ('https://stockholmgrowthfintech.substack.com/', '/img/gathering-2.webp', 'A speaker at the front of a gathering',
-     'Read', 'Stockholm Growth and Fintech on Substack', 'Speaker calls, event invitations and the latest episodes.', True),
-    ('/trending.html', '/img/build-day-2.webp', 'Builders and mentors talking at the Build Day',
-     'Directory', 'The Company Directory', '4,401 European fintech companies, searchable by sector and country.', False),
-]
-
-WALL = [
-    ('/img/stage-speaker.webp', 'The host on stage'),
-    (CL + 'v1782738045/Frame_24_re4rdo.png', 'Guests seated at an Operator Network panel discussion'),
-    ('/img/room-talk.webp', 'A speaker addressing a seated audience'),
-    ('/img/gathering-3.webp', 'Guests listening at a gathering'),
-    (CL + 'v1782738044/Frame_18_plhrwm.png', 'A curated roundtable discussion at an Operator Network breakfast'),
-    ('/img/build-day-6.webp', 'A builder presenting at the Build Day'),
-    ('/img/room-crowd.webp', 'A full room of guests mingling'),
-    (CL + 'v1782737741/Frame_3_2_jxw3c1.png', 'A founder presenting a product to a small group'),
-    ('/img/dinner-guests.webp', 'Guests at a dinner table'),
-    ('/img/gathering-1.webp', 'Guests talking at an Operator Network gathering'),
-    ('/img/build-day-5.webp', 'Teams presenting prototypes to the jury'),
-    (CL + 'v1782738044/Frame_20_xu6ebv.png', 'Close-up of executives in conversation at an Operator Network event'),
+TABS = [
+    # (tab id, tab label, show slug, article code, media kit page, line)
+    ('finance', 'The Finance Podcast', 'stockholm-growth-fintech', 'sgf', '/stockholm-growth-fintech-newsletter.html',
+     'Stockholm Growth & Fintech: fintech growth, regulation and go-to-market for Nordic finance, with the founders and executives building it.'),
+    ('sme', 'The SME Podcast', 'belonging-economy', 'be', '/belonging-economy-podcast.html',
+     'The Belonging Economy: growth, community and the journeys of small and medium-sized businesses after AI, recorded in Stockholm.'),
 ]
 
 
-def tile(i, t):
-    href, src, alt, kick, title, blurb, ext = t
-    e = ' target="_blank" rel="noopener"' if ext else ''
-    return f'''    <a href="{href}"{e} class="reveal tile group" style="--delay:{(i % 3) * .06:.2f}s">
-      <img src="{src}" alt="{E(alt)}" loading="{'eager' if i < 3 else 'lazy'}" decoding="async">
-      <span class="tile-shade" aria-hidden="true"></span>
-      <span class="tile-text">
-        <span class="tile-kicker">{kick}</span>
-        <span class="tile-title">{title}</span>
-        <span class="tile-blurb">{blurb}</span>
-        <span class="tile-go">{'Open' if ext else 'Explore'} {ARR}</span>
-      </span>
-    </a>'''
+def panel(tid, label, slug, code, kit, line, first):
+    show = SHOWS[slug]
+    rows = [(g, slug) for g in show['guests']]
+    nums = [tuple(x) for x in show.get('stats', [])]
+    arts = ''.join(f'''<a class="n-hover n-art" href="{E(a["url"])}" target="_blank" rel="noopener">{art_img(a)}
+        <h3 class="n-h3" style="margin-top:10px">{E(a["title"])}</h3>
+        <p class="n-dek" style="font-size:15px;margin-top:4px">{E(a["dek"])}</p>
+        <p class="n-meta" style="margin-top:6px">{art_date(a)}</p></a>''' for a in ARTICLES if a['show'] == code)
+    hidden = ''  # the tab script hides the other panel; without it both show
+    return f'''  <section class="n-panel" id="{tid}" role="tabpanel" aria-labelledby="tab-{tid}"{hidden}>
+    <p class="n-kicker">{E(ASHOW[code])}</p>
+    <h2 class="n-h1" style="margin-top:6px">{E(label)}</h2>
+    <p class="n-dek" style="margin-top:10px;max-width:760px">{E(line)}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="n-btn" href="{E(show["listen_url"])}" target="_blank" rel="noopener">Listen on Substack</a>
+      <a class="n-btn line" href="{kit}">Full media kit</a>
+      <a class="n-btn line" href="{SUGGEST}" target="_blank" rel="noopener">Suggest a guest</a>
+    </div>
+
+    {sec('Media kit', kit, 'Who reads it')}
+    {numbers(nums)}
+    <p class="n-cap" style="margin-top:8px">Counted from the Substack subscriber export, {E(STATS_DATE)}.</p>
+
+    {sec('The Guest List', f'/guests/{slug}.html', 'Guest list page')}
+    {guest_list(rows, show_label=False)}
+
+    {sec('Articles', show["listen_url"], 'All on Substack')}
+    <div class="n-rail-grid">{arts}</div>
+  </section>'''
+
+
+TAB_JS = '''<script>
+(function(){
+  var root=document.getElementById('mediaTabs'); if(!root) return;
+  root.classList.add('js-tabs');
+  var tabs=[].slice.call(root.querySelectorAll('[role="tab"]'));
+  function show(id, push){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected', on?'true':'false'); t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(push) history.replaceState(null,'','#'+id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true);});
+    t.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+      var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; n.focus(); n.click();
+    });
+  });
+  var h=(location.hash||'').slice(1);
+  show(tabs.some(function(t){return t.getAttribute('aria-controls')===h;})?h:tabs[0].getAttribute('aria-controls'),false);
+  window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(document.getElementById(x)&&x!=='mediaTabs')show(x,false);});
+})();
+</script>'''
 
 
 def build():
     path = '/media.html'
-    title = 'Media: Podcasts, Newsletters and Guests | Operator Network'
-    desc = ('The Operator Network media: The Belonging Economy podcast, the Stockholm Growth and Fintech newsletter and '
-            'podcast, the guest lists and the company directory.')
+    title = 'Media: The Finance Podcast and The SME Podcast | Operator Network'
+    desc = ('The Operator Network podcasts: The Finance Podcast (Stockholm Growth & Fintech) and The SME Podcast '
+            '(The Belonging Economy). Media kits, guest lists and articles.')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Operator Network media",
           "url": SITE + path, "description": desc,
-          "hasPart": [{"@type": "WebPage", "name": t[4].replace('&amp;', '&'),
-                       "url": t[0] if t[0].startswith('http') else SITE + t[0]} for t in TILES]}
-    tiles = '\n'.join(tile(i, t) for i, t in enumerate(TILES))
-    wall = '\n'.join(f'    <img class="reveal" src="{s}" alt="{E(a)}" loading="lazy" decoding="async">' for s, a in WALL)
+          "hasPart": [{"@type": "PodcastSeries", "name": ASHOW[code], "alternateName": label,
+                       "url": SHOWS[slug]['listen_url']} for _, label, slug, code, _, _ in TABS]}
+    tabs = ''
+    for i, (tid, label, *_rest) in enumerate(TABS):
+        extra = '' if i == 0 else ' tabindex="-1"'
+        tabs += (f'<button class="n-tab" type="button" role="tab" id="tab-{tid}" aria-controls="{tid}" '
+                 f'aria-selected="{"true" if i == 0 else "false"}"{extra}>{E(label)}</button>')
+    panels = '\n'.join(panel(*t, first=(i == 0)) for i, t in enumerate(TABS))
     page = head(title, desc, path, ld, directory=False) + header('/media.html') + f'''
-<main id="main">
-<section class="max-w-7xl mx-auto px-6 pt-14 pb-10">
-  <div class="reveal flex flex-wrap gap-3 mb-8">
-    <span class="badge">Media</span>
-    <span class="badge badge-quiet">Podcasts · Newsletters · Guests</span>
+<main id="main" class="n-page">
+<div class="n-wrap" style="padding-bottom:48px">
+  <header style="padding:28px 0 0;max-width:760px">
+    <p class="n-kicker">Media</p>
+    <h1 class="n-h1" style="margin-top:8px;font-size:clamp(34px,4.4vw,56px)">Our podcasts</h1>
+    <p class="n-dek" style="margin-top:12px">Two shows where Stockholm\u2019s operators tell the stories behind what they built. Produced by <a class="n-link" href="https://alexandrastudio.se/">Alexandra Studio</a>, supported by companies who join as named guests.</p>
+  </header>
+  <div id="mediaTabs">
+    <div class="n-tabs" role="tablist" aria-label="Podcasts">{tabs}</div>
+{panels}
   </div>
-  <h1 class="reveal wordmark hero-wordmark max-w-6xl">
-    <span class="wm-line"><span class="wm-inner">On the mic,</span></span>
-    <span class="wm-line"><span class="wm-inner">in print.</span></span>
-  </h1>
-  <p class="reveal text-lg md:text-xl text-neutral-600 mt-8 max-w-2xl" style="--delay:.1s">Two podcasts and two newsletters where Stockholm's B2B operators tell the stories behind what they built. Produced by <a class="ink-link" href="https://alexandrastudio.se/">Alexandra Studio</a>, supported by companies who join as named guests.</p>
-</section>
-
-<section class="max-w-7xl mx-auto px-6 pb-16" aria-label="Podcasts, newsletters and guests">
-  <div class="tiles">
-{tiles}
+  <div class="n-note">
+    <div><p class="n-h3">Want a seat at the table?</p>
+    <p class="n-dek" style="margin-top:4px">Join Stockholm\u2019s B2B operators, founders and executives.</p></div>
+    <a class="n-btn" href="{MEM}" target="_blank" rel="noopener">Join the membership</a>
   </div>
-</section>
-
-<section class="n-page" id="articles" aria-label="Articles">
-  <div class="n-wrap" style="padding-bottom:24px">
-  {articles_html()}
-  </div>
-</section>
-
-<section class="max-w-7xl mx-auto px-6 py-12" aria-labelledby="wall-title">
-  <h2 id="wall-title" class="reveal text-4xl md:text-5xl font-bold tracking-tight">Behind the recordings.</h2>
-  <div class="wall mt-10">
-{wall}
-  </div>
-</section>
-
-<section class="max-w-7xl mx-auto px-6 pb-16">
-  <div class="reveal bg-neutral-950 text-white rounded-3xl px-8 md:px-12 py-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-    <div>
-      <p class="text-3xl md:text-4xl font-bold tracking-tight">Want a seat at the table?</p>
-      <p class="text-neutral-400 mt-3 max-w-xl">Join Stockholm's B2B operators, founders and executives.</p>
-    </div>
-    <a href="{MEM}" target="_blank" rel="noopener" class="btn-pop inline-flex items-center justify-center bg-white text-black text-sm font-medium px-6 py-3 rounded-full whitespace-nowrap">Join the membership</a>
-  </div>
-</section>
+</div>
 </main>
+{TAB_JS}
 ''' + tail(directory=False)
     (ROOT / 'media.html').write_text(page, encoding='utf-8')
     print('built media.html')

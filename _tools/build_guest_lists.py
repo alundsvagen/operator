@@ -298,7 +298,7 @@ def front():
   <section class="n-first" aria-labelledby="first-title">
     <div class="n-first-head">
       <p class="n-kicker">The Operator Network</p>
-      <h1 id="first-title" class="n-first-title">Sharing Knowledge with Industry Peers</h1>
+      <h1 id="first-title" class="n-first-title">Knowledge Sharing with Industry Peers</h1>
     </div>
     <div class="wall n-wall">{''.join(f'<img src="{src}" alt="{E(alt)}" loading="{"eager" if i < 4 else "lazy"}" decoding="async">' for i, (src, alt) in enumerate(WALL))}</div>
   </section>
@@ -308,7 +308,7 @@ def front():
     <div class="n-era-copy">
       <p>AI can write a thousand posts before lunch. It can\u2019t tell you what it learned closing a fraud case, launching in a new market or rebuilding a team after a merger. That knowledge lives with people.</p>
       <p>So the voices that matter now are specific ones. A head of AML on how a regulation really lands. An engineer on what broke at scale. An analyst on the number nobody else noticed.</p>
-      <p>When companies let those people speak, everyone gains. The expert builds a name. The company shows who it really is. And the whole industry learns faster.</p>
+      <p>When companies let those people speak, everyone gains. Experts get credit. The company shows who it really is. And the whole industry can learn in this time of mass disruption.</p>
       <a class="n-pill" href="/about.html">Why we ask industry leaders <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
     </div>
   </section>

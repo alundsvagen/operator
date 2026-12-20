@@ -144,7 +144,10 @@
   <script>(function(){try{var d=new Date(),tz='Europe/Stockholm',el=document.getElementById('mastDate');
     var day=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:tz});
     var t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz});
-    el.innerHTML=day+'<span>Stockholm, '+t+'</span>';}catch(e){}})();</script>
+    el.innerHTML=day+'<span>Stockholm, '+t+'</span>';}catch(e){}
+    var m=document.currentScript.parentNode,on=false;
+    function f(){var c=window.scrollY>60;if(c!==on){on=c;m.classList.toggle('is-compact',c);}}
+    window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </header>
 <main id="main" class="ep pf">
   <div class="wrap">

@@ -216,3 +216,14 @@ a.n-hover:hover .n-h1,a.n-hover:hover .n-h2,a.n-hover:hover .n-h3{color:#3a3a3a;
   .n-era-title{grid-column:1 / -1}
   .n-era-copy{grid-column:2;margin-top:72px}
 }
+
+/* ---------- sticky header: shrinks once the page scrolls ---------- */
+.mast{position:sticky;top:0;z-index:60}
+.mast-top,.mast-logo,.mast-nav,.mast-ticker{transition:padding .3s ease,font-size .3s ease,height .3s ease,opacity .2s ease}
+.mast.is-compact .mast-top{padding:10px 0 8px}
+.mast.is-compact .mast-logo{font-size:clamp(22px,2.6vw,32px)}
+.mast.is-compact .mast-nav{padding:7px 0 8px}
+.mast.is-compact .mast-date span{display:none}
+.mast.is-compact .mast-ticker{height:0;opacity:0;overflow:hidden;border-bottom:0}
+.mast.is-compact .mast-bar{box-shadow:0 1px 0 rgba(18,18,18,.12)}
+@media(max-width:720px){.mast.is-compact .mast-date{display:none}.mast.is-compact .mast-top{grid-template-areas:"logo join";grid-template-columns:1fr auto}.mast.is-compact .mast-logo{justify-self:start;font-size:22px}}

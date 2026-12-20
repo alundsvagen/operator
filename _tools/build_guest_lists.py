@@ -17,6 +17,8 @@ from site_chrome import ROOT, SITE, E, head, header, tail
 
 DATA = json.loads((ROOT / '_tools' / 'data' / 'guests.json').read_text(encoding='utf-8'))
 TOPICS = json.loads((ROOT / '_tools' / 'data' / 'topics.json').read_text(encoding='utf-8'))
+ARTICLES = sorted(json.loads((ROOT / '_tools' / 'data' / 'articles.json').read_text(encoding='utf-8')), key=lambda a: a['date'], reverse=True)
+ASHOW = {'sgf': 'Stockholm Growth & Fintech', 'be': 'The Belonging Economy'}
 SHOWS = {k: v for k, v in DATA.items() if isinstance(v, dict) and 'guests' in v}
 STATS_DATE = DATA.get('stats_date', '')
 TODAY = datetime.date.today()
@@ -102,6 +104,35 @@ def ext(href):
 
 
 # ------------------------------------------------------------------ pieces
+
+def art_img(a):
+    if a.get('image'):
+        return f'<img class="n-img" src="{E(a["image"])}" alt="" loading="lazy" decoding="async">'
+    return f'<div class="n-noimg"><span>{E(ASHOW[a["show"]])}</span></div>'
+
+
+def art_date(a):
+    d = datetime.date.fromisoformat(a['date'])
+    return f'{d.day} {d:%B %Y}'
+
+
+def latest_articles():
+    lead, mid, right = ARTICLES[0], ARTICLES[1:4], ARTICLES[4:7]
+
+    def row(a):
+        return (f'<a class="n-hover n-row" href="{E(a["url"])}" target="_blank" rel="noopener"><div>'
+                f'<p class="n-kicker mute">{E(ASHOW[a["show"]])}</p><h3 class="n-h3" style="margin-top:4px">{E(a["title"])}</h3>'
+                f'<p class="n-meta" style="margin-top:6px">{art_date(a)}</p></div>{art_img(a)}</a>')
+    return f'''<div class="n-latest">
+      <a class="n-hover lead" href="{E(lead["url"])}" target="_blank" rel="noopener">{art_img(lead).replace('class="n-img"', 'class="n-img" style="aspect-ratio:16/9"')}
+        <p class="n-kicker mute" style="margin-top:12px">{E(ASHOW[lead["show"]])}</p>
+        <h3 class="n-h3" style="margin-top:6px">{E(lead["title"])}</h3>
+        <p class="n-dek" style="margin-top:8px">{E(lead["dek"])}</p>
+        <p class="n-meta" style="margin-top:8px">{art_date(lead)}</p></a>
+      <div class="n-stack">{''.join(row(a) for a in mid)}</div>
+      <div class="n-stack">{''.join(row(a) for a in right)}</div>
+    </div>'''
+
 
 def guest_item(i, g, slug, show_label=True):
     name, co = clean(g['name']), clean(g['company'])
@@ -234,10 +265,15 @@ def front():
       <p class="n-kicker">The Guest List</p>
       <ul class="n-list" style="margin-top:10px">{lst}</ul>
       <a class="n-more" href="/guests/">See all {n_guests()} guests \u2192</a>
+      <p class="n-kicker" style="margin-top:28px;border-top:1px solid var(--n-ink);padding-top:10px">Read</p>
+      <ul class="n-list" style="margin-top:6px">{''.join(f'<li><a class="n-hover" href="{E(a["url"])}" target="_blank" rel="noopener"><p class="n-h3">{E(a["title"])}</p><p class="n-meta" style="margin-top:3px">{E(ASHOW[a["show"]])}</p></a></li>' for a in ARTICLES[7:10])}</ul>
     </div>
   </section>
 
   {numbers(home_numbers())}
+
+  {sec('Latest Articles', '/media.html#articles', 'All articles')}
+  {latest_articles()}
 
 {it_happened()}
 

@@ -59,3 +59,4 @@ body.dir-page{background:#fff;color:#0a0a0a;font-family:Inter,sans-serif}
 .dir-page .ev-faq details p a:hover{color:rgb(0,113,63)}
 .dir-page .ev-kicker,.dir-page [class*="kicker"]{color:rgb(0,113,63)}
 .dir-page main h1,.dir-page main h2{font-weight:700;letter-spacing:-.03em}
+.dir-page .n-kicker{color:var(--n-mute)}

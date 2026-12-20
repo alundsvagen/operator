@@ -4,7 +4,29 @@
 Run from the repo root:   python3 _tools/build_media.py
 Tiles and photos are the lists below; the tile styles live in site.css.
 """
+import datetime, json
 from site_chrome import ROOT, SITE, E, head, header, tail
+
+ARTICLES = sorted(json.loads((ROOT / '_tools' / 'data' / 'articles.json').read_text(encoding='utf-8')), key=lambda a: a['date'], reverse=True)
+ASHOW = {'sgf': 'Stockholm Growth & Fintech', 'be': 'The Belonging Economy'}
+
+
+def articles_html():
+    out = []
+    for code, name in ASHOW.items():
+        cards = ''
+        for a in [x for x in ARTICLES if x['show'] == code]:
+            d = datetime.date.fromisoformat(a['date'])
+            img = (f'<img class="n-img" src="{E(a["image"])}" alt="" loading="lazy" decoding="async">' if a.get('image')
+                   else f'<div class="n-noimg"><span>{E(name)}</span></div>')
+            cards += (f'<a class="n-hover n-art" href="{E(a["url"])}" target="_blank" rel="noopener">{img}'
+                      f'<h3 class="n-h3" style="margin-top:10px">{E(a["title"])}</h3>'
+                      f'<p class="n-dek" style="font-size:15px;margin-top:4px">{E(a["dek"])}</p>'
+                      f'<p class="n-meta" style="margin-top:6px">{d.day} {d:%B %Y}</p></a>')
+        out.append(f'<div class="n-sec"><h2>{E(name)}</h2><span class="n-meta">{sum(1 for x in ARTICLES if x["show"] == code)} articles</span></div>'
+                   f'<div class="n-rail-grid">{cards}</div>')
+    return '\n'.join(out)
+
 
 MEM = 'https://form.fillout.com/t/8Kw4Rm7shNus'
 CL = 'https://res.cloudinary.com/dxhph3qls/image/upload/'
@@ -87,6 +109,12 @@ def build():
 <section class="max-w-7xl mx-auto px-6 pb-16" aria-label="Podcasts, newsletters and guests">
   <div class="tiles">
 {tiles}
+  </div>
+</section>
+
+<section class="n-page" id="articles" aria-label="Articles">
+  <div class="n-wrap" style="padding-bottom:24px">
+  {articles_html()}
   </div>
 </section>
 

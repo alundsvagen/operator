@@ -29,6 +29,7 @@ STUDIO = 'https://alexandrastudio.se'
 CL = 'https://res.cloudinary.com/dxhph3qls/image/upload/'
 SHORT = {'stockholm-growth-fintech': 'Stockholm Growth & Fintech', 'belonging-economy': 'The Belonging Economy'}
 TAB = {'stockholm-growth-fintech': 'The Finance Podcast', 'belonging-economy': 'The SME Podcast'}
+PAGE = {'stockholm-growth-fintech': 'finance-podcast.html', 'belonging-economy': 'sme-podcast.html'}
 TAB_ID = {'stockholm-growth-fintech': 'finance', 'belonging-economy': 'sme'}
 TOPIC_SHOW = {'sgf': 'Stockholm Growth & Fintech', 'be': 'The Belonging Economy'}
 
@@ -59,6 +60,25 @@ PAST_EVENTS = [
     ('https://alexandrastudio.se/events/cmo-breakfast-trust-is-your-product.html', '/img/gathering-3.webp', 'Guests listening at a breakfast',
      '11 June 2026', 'CMO Breakfast: Trust Is Your Product', 'With the marketing leads of Mindler and Natural Cycles.'),
 ]
+# The first section of the homepage: a wall of photos from the rooms and recordings
+WALL = [
+    ('/img/room-talk.webp', 'A speaker addressing a seated audience'),
+    ('/img/build-day-6.webp', 'A builder presenting at the Build Day'),
+    ('/img/gathering-3.webp', 'Guests listening at a gathering'),
+    (CL + 'v1782738045/Frame_24_re4rdo.png', 'Guests seated at an Operator Network panel discussion'),
+    ('/img/town-hall/talk-anessa.webp', 'A talk at the End of Year Town Hall'),
+    ('/img/room-crowd.webp', 'A full room of guests mingling'),
+    (CL + 'v1782738044/Frame_18_plhrwm.png', 'A curated roundtable discussion at a breakfast'),
+    ('/img/build-day-5.webp', 'Teams presenting prototypes to the jury'),
+    ('/img/town-hall/bdo-arches.webp', 'Conversations at BDO'),
+    (CL + 'v1782737741/Frame_3_2_jxw3c1.png', 'A founder presenting a product to a small group'),
+    ('/img/gathering-1.webp', 'Guests talking at a gathering'),
+    ('/img/build-day-2.webp', 'Builders and mentors talking at the Build Day'),
+    (CL + 'v1782738044/Frame_20_xu6ebv.png', 'Executives in conversation'),
+    ('/img/town-hall/audience.webp', 'Guests listening at the End of Year Town Hall'),
+    ('/img/build-day-1.webp', 'Three builders working on a laptop'),
+]
+
 # The three lead stories on the homepage
 STORIES = [
     ('Industry Authority', 'The best people want to work where the ideas are',
@@ -66,7 +86,7 @@ STORIES = [
      '/img/town-hall/talk-moonrise.webp', 'A speaker presenting to the room at the End of Year Town Hall', '/guests/', 'Meet the guests'),
     ('Employee Advocacy', 'Every employee has a voice worth hearing',
      'Engineers, product managers and analysts know things your executives don\u2019t. Giving them a stage grows their careers and gives your company a human face, one post or episode at a time.',
-     '/img/town-hall/talk-epiminds.webp', 'A product speaker presenting at the End of Year Town Hall', '/media.html', 'Listen to the podcasts'),
+     '/img/town-hall/talk-epiminds.webp', 'A product speaker presenting at the End of Year Town Hall', '/finance-podcast.html', 'Listen to the podcasts'),
     ('Authenticity', 'Real people beat polished copy',
      'Feeds are filling up with generic, automated content. Candidates and buyers look past it to hear how your people actually talk: on LinkedIn, on podcasts and on stage.',
      '/img/town-hall/mingle-room.webp', 'Guests in conversation between talks', '/events.html', 'See what happened'),
@@ -74,9 +94,9 @@ STORIES = [
 EXPLORE = [
     ('/guests/', '/img/town-hall/audience.webp', 'Guests listening to a talk', 'The Guest List',
      'The operators, founders and executives who have joined us on the mic.'),
-    ('/media.html#finance', '/img/town-hall/talk-bdo.webp', 'A welcome talk at BDO', 'The Finance Podcast',
+    ('/finance-podcast.html', '/img/town-hall/talk-bdo.webp', 'A welcome talk at BDO', 'The Finance Podcast',
      'Fintech growth, regulation and go-to-market for Nordic finance.'),
-    ('/media.html#sme', '/img/gathering-1.webp', 'Guests talking at a gathering', 'The SME Podcast',
+    ('/sme-podcast.html', '/img/gathering-1.webp', 'Guests talking at a gathering', 'The SME Podcast',
      'Growth, community and SME journeys after AI, recorded in Stockholm.'),
     ('/events.html', '/img/dinner-table.webp', 'Executives around a long dinner table', 'IRL Executive Network',
      'Dinners, demo nights, breakfasts and build days in Stockholm.'),
@@ -197,7 +217,7 @@ def podcasts():
         rows = ''.join(f'<tr><td>{E(l[0].upper() + l[1:])}</td><td>{E(v)}</td></tr>' for v, l in s.get('stats', []))
         cols.append(f'''      <div>
         <p class="n-kicker mute">{TAB[slug]}</p>
-        <a class="n-hover" href="/media.html#{TAB_ID[slug]}"><h3 class="n-h2" style="margin-top:6px">{E(SHORT[slug])}</h3></a>
+        <a class="n-hover" href="/{PAGE[slug]}"><h3 class="n-h2" style="margin-top:6px">{E(SHORT[slug])}</h3></a>
         <p class="n-dek" style="margin-top:6px">{E(s["dek"])}</p>
         <table class="n-table"><tbody>{rows}<tr><td>Guests so far</td><td>{len(s["guests"])}</td></tr></tbody></table>
         <p class="n-cap">Counted from the Substack subscriber export, {E(STATS_DATE)}.</p>
@@ -272,12 +292,17 @@ def front():
     </article>''' for i, (k, h, d, img, alt, href, more) in enumerate(STORIES))
     return f'''<div class="n-page">
 <div class="n-wrap">
-  <h1 class="sr-only">Operator Network: Industry B2B Thought Leaders in Stockholm</h1>
+  <section class="n-first" aria-labelledby="first-title">
+    <p class="n-kicker">The Operator Network</p>
+    <h1 id="first-title" class="n-h1" style="margin-top:8px;font-size:clamp(34px,4.6vw,60px)">Sharing Knowledge with Industry Peers</h1>
+    <div class="wall n-wall">{''.join(f'<img src="{src}" alt="{E(alt)}" loading="{"eager" if i < 4 else "lazy"}" decoding="async">' for i, (src, alt) in enumerate(WALL))}</div>
+  </section>
+
   <section class="n-stories" aria-label="Top stories">{stories_html}</section>
 
   {numbers(home_numbers())}
 
-  {sec('Latest Articles', '/media.html', 'All articles')}
+  {sec('Latest Articles', '/finance-podcast.html#articles', 'All articles')}
   {latest_articles()}
 
 {it_happened()}
@@ -285,7 +310,7 @@ def front():
   {sec('The Guest List', '/guests/', 'See the full list')}
   {guest_list(everyone())}
 
-  {sec('The Podcasts', '/media.html', 'Media')}
+  {sec('The Podcasts')}
   {podcasts()}
 
   {sec(f'The Range of Topics: {len(TOPICS)} and counting')}
@@ -373,7 +398,7 @@ def build_index():
   {numbers(home_numbers())}
   {sec('Everyone on the list')}
   {guest_list(rows)}
-  {sec('The Podcasts', '/media.html', 'Media')}
+  {sec('The Podcasts')}
   {podcasts()}
   {sec(f'The Range of Topics: {len(TOPICS)} and counting')}
   {topics()}

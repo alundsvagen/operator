@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Builds media.html: two tabs, one per podcast.
+"""Builds the two podcast pages (each in the nav):
 
-  The Finance Podcast   Stockholm Growth & Fintech   (media.html#finance)
-  The SME Podcast       The Belonging Economy        (media.html#sme)
+  finance-podcast.html   The Finance Podcast: Stockholm Growth & Fintech
+  sme-podcast.html       The SME Podcast: The Belonging Economy
+  media.html             old address: sends visitors to the right page
 
 Each tab has the show's media kit numbers, its guest list and its articles.
 Data comes from _tools/data/guests.json and _tools/data/articles.json.
@@ -29,10 +30,9 @@ def panel(tid, label, slug, code, kit, line, first):
         <h3 class="n-h3" style="margin-top:10px">{E(a["title"])}</h3>
         <p class="n-dek" style="font-size:15px;margin-top:4px">{E(a["dek"])}</p>
         <p class="n-meta" style="margin-top:6px">{art_date(a)}</p></a>''' for a in ARTICLES if a['show'] == code)
-    hidden = ''  # the tab script hides the other panel; without it both show
-    return f'''  <section class="n-panel" id="{tid}" role="tabpanel" aria-labelledby="tab-{tid}"{hidden}>
+    return f'''  <section class="n-panel" id="{tid}">
     <p class="n-kicker">{E(ASHOW[code])}</p>
-    <h2 class="n-h1" style="margin-top:6px">{E(label)}</h2>
+    <h1 class="n-h1" style="margin-top:6px;font-size:clamp(34px,4.4vw,56px)">{E(label)}</h1>
     <p class="n-dek" style="margin-top:10px;max-width:760px">{E(line)}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
       <a class="n-btn" href="{E(show["listen_url"])}" target="_blank" rel="noopener">Listen on Substack</a>
@@ -47,65 +47,40 @@ def panel(tid, label, slug, code, kit, line, first):
     {sec('The Guest List', f'/guests/{slug}.html', 'Guest list page')}
     {guest_list(rows, show_label=False)}
 
-    {sec('Articles', show["listen_url"], 'All on Substack')}
+    <div id="articles">{sec('Articles', show["listen_url"], 'All on Substack')}</div>
     <div class="n-rail-grid">{arts}</div>
   </section>'''
 
 
-TAB_JS = '''<script>
-(function(){
-  var root=document.getElementById('mediaTabs'); if(!root) return;
-  root.classList.add('js-tabs');
-  var tabs=[].slice.call(root.querySelectorAll('[role="tab"]'));
-  function show(id, push){
-    tabs.forEach(function(t){
-      var on=t.getAttribute('aria-controls')===id;
-      t.setAttribute('aria-selected', on?'true':'false'); t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-    });
-    if(push) history.replaceState(null,'','#'+id);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true);});
-    t.addEventListener('keydown',function(e){
-      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
-      var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; n.focus(); n.click();
-    });
-  });
-  var h=(location.hash||'').slice(1);
-  show(tabs.some(function(t){return t.getAttribute('aria-controls')===h;})?h:tabs[0].getAttribute('aria-controls'),false);
-  window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(document.getElementById(x)&&x!=='mediaTabs')show(x,false);});
-})();
-</script>'''
+PAGES = {'finance': 'finance-podcast.html', 'sme': 'sme-podcast.html'}
+STUB = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Podcasts | Operator Network</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://theoperatornetwork.se/finance-podcast.html">
+<meta http-equiv="refresh" content="0; url=finance-podcast.html">
+<script>location.replace(location.hash === '#sme' ? 'sme-podcast.html' : 'finance-podcast.html');</script>
+</head>
+<body><p>The podcasts have moved: <a href="finance-podcast.html">The Finance Podcast</a> and <a href="sme-podcast.html">The SME Podcast</a>.</p></body>
+</html>
+"""
 
 
 def build():
-    path = '/media.html'
-    title = 'Media: The Finance Podcast and The SME Podcast | Operator Network'
-    desc = ('The Operator Network podcasts: The Finance Podcast (Stockholm Growth & Fintech) and The SME Podcast '
-            '(The Belonging Economy). Media kits, guest lists and articles.')
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Operator Network media",
-          "url": SITE + path, "description": desc,
-          "hasPart": [{"@type": "PodcastSeries", "name": ASHOW[code], "alternateName": label,
-                       "url": SHOWS[slug]['listen_url']} for _, label, slug, code, _, _ in TABS]}
-    tabs = ''
-    for i, (tid, label, *_rest) in enumerate(TABS):
-        extra = '' if i == 0 else ' tabindex="-1"'
-        tabs += (f'<button class="n-tab" type="button" role="tab" id="tab-{tid}" aria-controls="{tid}" '
-                 f'aria-selected="{"true" if i == 0 else "false"}"{extra}>{E(label)}</button>')
-    panels = '\n'.join(panel(*t, first=(i == 0)) for i, t in enumerate(TABS))
-    page = head(title, desc, path, ld, directory=False) + header('/media.html') + f'''
+    for t in TABS:
+        tid, label, slug, code, kit, line = t
+        path = '/' + PAGES[tid]
+        title = f'{label}: {ASHOW[code]} | Operator Network'
+        desc = f'{line} Media kit, guest list and articles.'
+        ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": ASHOW[code], "alternateName": label,
+              "url": SITE + path, "sameAs": SHOWS[slug]['listen_url'], "description": line}
+        page = head(title, desc, path, ld, directory=False) + header(path) + f'''
 <main id="main" class="n-page">
 <div class="n-wrap" style="padding-bottom:48px">
-  <header style="padding:28px 0 0;max-width:760px">
-    <p class="n-kicker">Media</p>
-    <h1 class="n-h1" style="margin-top:8px;font-size:clamp(34px,4.4vw,56px)">Our podcasts</h1>
-    <p class="n-dek" style="margin-top:12px">Two shows where Stockholm\u2019s operators tell the stories behind what they built. Produced by <a class="n-link" href="https://alexandrastudio.se/">Alexandra Studio</a>, supported by companies who join as named guests.</p>
-  </header>
-  <div id="mediaTabs">
-    <div class="n-tabs" role="tablist" aria-label="Podcasts">{tabs}</div>
-{panels}
-  </div>
+{panel(*t, first=True)}
   <div class="n-note">
     <div><p class="n-h3">Want a seat at the table?</p>
     <p class="n-dek" style="margin-top:4px">Join Stockholm\u2019s B2B operators, founders and executives.</p></div>
@@ -113,10 +88,10 @@ def build():
   </div>
 </div>
 </main>
-{TAB_JS}
 ''' + tail(directory=False)
-    (ROOT / 'media.html').write_text(page, encoding='utf-8')
-    print('built media.html')
+        (ROOT / PAGES[tid]).write_text(page, encoding='utf-8')
+    (ROOT / 'media.html').write_text(STUB, encoding='utf-8')
+    print('built finance-podcast.html, sme-podcast.html and the media.html redirect')
 
 
 if __name__ == '__main__':

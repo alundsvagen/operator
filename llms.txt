@@ -35,7 +35,8 @@ Key facts:
 
 ## Guests and directory
 
-- [Media](https://theoperatornetwork.se/media.html): The podcasts, newsletters, guest lists and company directory in one place
+- [The Finance Podcast](https://theoperatornetwork.se/finance-podcast.html): Stockholm Growth & Fintech: media kit, guest list and articles
+- [The SME Podcast](https://theoperatornetwork.se/sme-podcast.html): The Belonging Economy: media kit, guest list and articles
 
 - [The Guest List](https://theoperatornetwork.se/guests/): Everyone who has been a guest on the Operator Network podcasts, newest first
 - [Stockholm Growth and Fintech guests](https://theoperatornetwork.se/guests/stockholm-growth-fintech.html): Guest list for the Stockholm Growth and Fintech Podcast

@@ -59,7 +59,8 @@ def masthead():
       </div>
       <nav class="mast-nav" aria-label="Main">
         <a href="/trending.html">Company Directory</a>
-        <a href="/media.html">Media</a>
+        <a href="/finance-podcast.html">The Finance Podcast</a>
+        <a href="/sme-podcast.html">The SME Podcast</a>
         <a href="/guests/">Guests</a>
       </nav>
     </div>
@@ -87,11 +88,24 @@ def rail(path):
     return f'''<!-- ARTICLES:START (built by _tools/build_chrome.py) -->
 <aside class="n-rail" aria-labelledby="rail-title">
   <div class="n-wrap">
-    <div class="n-sec"><h2 id="rail-title">Read</h2><a class="n-meta n-link" href="/media.html">All articles</a></div>
+    <div class="n-sec"><h2 id="rail-title">Read</h2><a class="n-meta n-link" href="/finance-podcast.html#articles">All articles</a></div>
     <div class="n-rail-grid">{cards}</div>
   </div>
 </aside>
 <!-- ARTICLES:END -->'''
+
+
+def current(mast, rel):
+    """Mark the nav link for the section this page belongs to."""
+    if rel.startswith('guests/'):
+        href = '/guests/'
+    elif rel == 'trending.html' or rel.startswith(('fintech-company/', 'fintech-companies/')) or rel == 'fintech-awards.html':
+        href = '/trending.html'
+    elif rel in ('finance-podcast.html', 'sme-podcast.html'):
+        href = '/' + rel
+    else:
+        return mast
+    return mast.replace(f'<a href="{href}">', f'<a href="{href}" aria-current="page">', 1)
 
 
 def main():
@@ -105,7 +119,7 @@ def main():
         if '<header class="mast">' not in s:
             continue
         o = s
-        s = re.sub(r'<header class="mast">.*?</header>', lambda m: mast, s, count=1, flags=re.S)
+        s = re.sub(r'<header class="mast">.*?</header>', lambda m: current(mast, rel), s, count=1, flags=re.S)
         s = re.sub(r'\n?<!-- ARTICLES:START.*?<!-- ARTICLES:END -->\n?', '\n', s, flags=re.S)
         if rel != 'index.html':
             s = re.sub(r'(\n?<footer)', lambda m: '\n' + rail('/' + rel) + m.group(1), s, count=1)

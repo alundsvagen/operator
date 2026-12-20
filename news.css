@@ -193,3 +193,7 @@ a.n-hover:hover .n-h1,a.n-hover:hover .n-h2,a.n-hover:hover .n-h3{color:#3a3a3a;
 .n-btn:hover{background:#3a3a3a}
 .n-btn.line{background:#fff;color:var(--n-ink);border:1px solid var(--n-ink)}
 .n-btn.line:hover{background:#f3f3f3}
+
+/* ---------- homepage first section: photo wall ---------- */
+.n-first{padding-top:28px}
+.n-wall{margin-top:24px}

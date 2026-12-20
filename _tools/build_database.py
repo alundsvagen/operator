@@ -36,11 +36,13 @@ STOCKHOLM_AREA = {'Stockholm', 'Solna', 'Sundbyberg', 'Nacka', 'Danderyd', 'Täb
 NO_HUB = {'United Kingdom', 'United States'}  # outside the EU source: too few rows for a page of their own
 UPDATED = 'November 2026'
 SUBSCRIBERS = 1600
-LIST_PAGE = STUDIO + '/fintech-list.html'                # Download a list, add or remove a company (Fillout forms)
-ICP_URL = LIST_PAGE + '#download'
+# The directory's one call to action: reach out if something should change.
+CHANGE_URL = 'mailto:alexandra@alexandrastudio.se?subject=Fintech%20directory%3A%20change%20request'
+CHANGE_EMAIL = 'alexandra@alexandrastudio.se'
+ICP_URL = CHANGE_URL
 CONTACT_URL = 'https://calendly.com/alexandra-alexandrastudio/30min'
-ADD_FORM = LIST_PAGE + '#add'
-REMOVE_FORM = LIST_PAGE + '#remove'
+ADD_FORM = CHANGE_URL
+REMOVE_FORM = CHANGE_URL
 SOURCE_NAME = 'EU FinTech Map, EU Digital Finance Platform (European Commission)'
 SOURCE_URL = 'https://digital-finance-platform.ec.europa.eu/observatory/eu-fintech-map'
 
@@ -403,7 +405,7 @@ def build_hub(h):
     noun = {'country': f"{DEMONYM.get(h['key'], h['key'])} fintechs", 'region': 'Nordic fintechs',
             'city': 'Stockholm fintechs'}.get(h['kind'], f"{SECTOR_SHORT.get(h['key'], h['key']).lower()} fintechs")
     gate = (f'''<div class="db-gate"><p><b>{fmt(n - 5)}</b> more {E(noun)} in the database.</p>
-            <a class="btn btn-sky" href="{ICP_URL}">Download a list of 100 of your ICP</a></div>''' if n > 5 else '')
+            <a class="btn btn-sky" href="{ICP_URL}">Request a change</a></div>''' if n > 5 else '')
     rel = ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in related_links(h))
     nordic_cta = ''
     if h['key'] in ('Sweden', 'Nordics', 'Stockholm', 'Denmark', 'Finland'):
@@ -419,9 +421,9 @@ def build_hub(h):
     {chips}
 
     <div class="db-cta">
-      <p><b>Selling to these companies?</b> Get a list of 100 that match your ideal customer profile, with the people to talk to.</p>
+      <p><b>Something missing or wrong?</b> Reach out at {CHANGE_EMAIL} and we'll change it.</p>
       <div class="db-cta-actions">
-        <a class="btn btn-sky" href="{ICP_URL}">Download a list of 100 of your ICP</a>
+        <a class="btn btn-sky" href="{ICP_URL}">Request a change</a>
         {nordic_cta}
       </div>
     </div>
@@ -441,7 +443,7 @@ def build_hub(h):
         </table>
         {gate}
       </div>
-      <p class="db-source">Source: <a href="{SOURCE_URL}" target="_blank" rel="noopener">{E(SOURCE_NAME)}</a>, plus companies from our own network, compiled and cleaned by Alexandra Studio. Updated {UPDATED}. Is your company missing or listed wrong? <a href="{ADD_FORM}">Add your company</a> or <a href="{REMOVE_FORM}">remove it</a>.</p>
+      <p class="db-source">Source: <a href="{SOURCE_URL}" target="_blank" rel="noopener">{E(SOURCE_NAME)}</a>, plus companies from our own network, compiled and cleaned by Alexandra Studio. Updated {UPDATED}. Is your company missing or listed wrong? <a href="{CHANGE_URL}">Reach out at {CHANGE_EMAIL}</a>.</p>
     </section>
 
     <section class="db-related" aria-labelledby="rel-title">
@@ -554,7 +556,7 @@ def build_trending():
             </table>
             <div class="db-gate" id="dbGate">
               <p><b id="dbMore">{fmt(TOTAL - 10)}</b> more fintechs in the database.</p>
-              <a class="btn btn-sky" href="{ICP_URL}">Download a list of 100 of your ICP</a>
+              <a class="btn btn-sky" href="{ICP_URL}">Request a change</a>
             </div>
           </div>
           <p class="db-source">Source: <a href="{SOURCE_URL}" target="_blank" rel="noopener">{E(SOURCE_NAME)}</a>, plus companies from our own network, compiled and cleaned by Alexandra Studio. Updated {UPDATED}.</p>
@@ -565,8 +567,7 @@ def build_trending():
         <div class="db-box odo-scope"><p class="db-box-num"><span class="sr-only">{fmt(TOTAL)}</span><span class="odo" data-to="{TOTAL}" aria-hidden="true">{TOTAL}</span></p></div>
         <p class="db-box-label">Fintechs in our database.</p>
         <ul class="db-actions">
-          <li><a class="btn btn-sky" href="{ADD_FORM}">Add your Company</a></li>
-          <li><a class="btn btn-sky" href="{REMOVE_FORM}">Remove your Company</a></li>
+          <li><a class="btn btn-sky" href="{CHANGE_URL}">Want something changed? Reach out</a></li>
         </ul>
       </aside>
     </div>
@@ -585,7 +586,7 @@ def build_trending():
           <div class="db-box db-box-wide odo-scope"><p class="db-box-num"><span class="sr-only">+{fmt(SUBSCRIBERS)}</span><span aria-hidden="true">+</span><span class="odo" data-to="{SUBSCRIBERS}" aria-hidden="true">{SUBSCRIBERS}</span></p></div>
           <p class="db-sub-label">Subscribers in Nordic Banks &amp; Fintechs.</p>
         </div>
-        <a class="db-apply" href="/events.html#invites"><span>Get invited to the room.</span></a>
+        <a class="db-apply" href="{CHANGE_URL}"><span>Want something changed? Reach out.</span></a>
       </div>
     </div>
   </section>
@@ -732,7 +733,7 @@ def build_profile(r):
         <div class="ep-body">
           {''.join(body)}
         </div>
-        <p class="db-source">Profile researched by Alexandra Studio from public information about {E(name)}, updated {DATE_LABEL}. Something wrong or missing? <a href="{ADD_FORM}">Update your company</a> or <a href="{REMOVE_FORM}">remove it</a>.</p>
+        <p class="db-source">Profile researched by Alexandra Studio from public information about {E(name)}, updated {DATE_LABEL}. Something wrong or missing? <a href="{CHANGE_URL}">Reach out at {CHANGE_EMAIL}</a>.</p>
       </article>
       <aside class="ep-aside" aria-label="Fintech Award Points">
         <div class="ep-card">
@@ -918,7 +919,7 @@ def build_awards():
             <div class="ev-faq-list">{faq_html}</div>
           </section>
         </div>
-        <p class="db-source">Fintech Award Points from Alexandra Studio's own data, {DATE_LABEL}. Company details from the <a href="{SOURCE_URL}" target="_blank" rel="noopener">EU FinTech Map</a> and our own research. Listed wrong? <a href="{ADD_FORM}">Update your company</a> or <a href="{REMOVE_FORM}">remove it</a>.</p>
+        <p class="db-source">Fintech Award Points from Alexandra Studio's own data, {DATE_LABEL}. Company details from the <a href="{SOURCE_URL}" target="_blank" rel="noopener">EU FinTech Map</a> and our own research. Listed wrong? <a href="{CHANGE_URL}">Reach out at {CHANGE_EMAIL}</a>.</p>
       </article>
       <aside class="ep-aside" aria-label="Fintech Awards">
         <div class="ep-card">

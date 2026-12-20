@@ -26,7 +26,7 @@
         toast = document.createElement('div');
         toast.className = 'db-toast';
         toast.setAttribute('role', 'status');
-        toast.innerHTML = 'Copying is turned off for the database. <a href="https://alexandrastudio.se/fintech-list.html#download">Get a list of 100 of your ICP</a>';
+        toast.innerHTML = 'Copying is turned off for the database. Want something changed? <a href="mailto:alexandra@alexandrastudio.se">Reach out</a>';
         document.body.appendChild(toast);
       }
       toast.classList.add('is-on');

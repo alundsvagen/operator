@@ -233,5 +233,5 @@ a.n-hover:hover .n-h1,a.n-hover:hover .n-h2,a.n-hover:hover .n-h3{color:#3a3a3a;
 @media(max-width:720px){.mast.is-compact .mast-date{display:none}.mast.is-compact .mast-top{grid-template-areas:"logo join";grid-template-columns:1fr auto}.mast.is-compact .mast-logo{justify-self:start;font-size:22px}}
 
 /* No rubber-band overscroll revealing a strip of white above the header (or below the footer) */
-html{overscroll-behavior-y:none;background:linear-gradient(180deg,#EAE9E7 0 50%,#0a0a0a 50% 100%)}
+html{overscroll-behavior-y:none;background-color:#fff}
 body{overscroll-behavior-y:none}

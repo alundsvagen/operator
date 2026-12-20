@@ -14,8 +14,12 @@
 }
 
 /* ---------- masthead: black bar, white logo and nav, guest ticker ---------- */
-.mast{background:#fff;color:var(--n-ink)}
-.mast-bar{background:#EBE7E1;color:#121212}
+.mast{background:transparent;color:var(--n-ink)}
+.mast-bar{color:#121212;background:rgba(234,233,231,.68);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 0 rgba(18,18,18,.06);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mast-bar{background-color:#EAE9E7}}
 .mast-in{max-width:1280px;margin:0 auto;padding:0 24px}
 .mast-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"date logo join";align-items:center;gap:12px 20px;padding:20px 0 16px}
 .mast-date{grid-area:date;font-family:var(--n-sans);font-size:13px;line-height:1.4;font-weight:700;color:#121212}
@@ -30,7 +34,7 @@
 .mast-nav a{color:#121212;padding:4px 0}
 .mast-nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .mast-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.mast-ticker{background:#fff;border-bottom:1px solid var(--n-rule)}
+.mast-ticker{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(18,18,18,.08)}
 .mast-ticker-in{display:flex;align-items:center;gap:18px;height:46px}
 .mast-ticker-label{flex:none;font-family:var(--n-sans);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#121212;
   display:inline-flex;align-items:center;gap:8px}
@@ -225,5 +229,9 @@ a.n-hover:hover .n-h1,a.n-hover:hover .n-h2,a.n-hover:hover .n-h3{color:#3a3a3a;
 .mast.is-compact .mast-nav{padding:7px 0 8px}
 .mast.is-compact .mast-date span{display:none}
 .mast.is-compact .mast-ticker{height:0;opacity:0;overflow:hidden;border-bottom:0}
-.mast.is-compact .mast-bar{box-shadow:0 1px 0 rgba(18,18,18,.12)}
+.mast.is-compact .mast-bar{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 24px -16px rgba(18,18,18,.35)}
 @media(max-width:720px){.mast.is-compact .mast-date{display:none}.mast.is-compact .mast-top{grid-template-areas:"logo join";grid-template-columns:1fr auto}.mast.is-compact .mast-logo{justify-self:start;font-size:22px}}
+
+/* No rubber-band overscroll revealing a strip of white above the header (or below the footer) */
+html{overscroll-behavior-y:none;background:linear-gradient(180deg,#EAE9E7 0 50%,#0a0a0a 50% 100%)}
+body{overscroll-behavior-y:none}

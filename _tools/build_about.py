@@ -53,6 +53,14 @@ CSS = '''<style>
 .ab-pills .n-pill{margin-top:0}
 .n-pill.line{background:#fff;color:#0a0a0a;border:1px solid #0a0a0a}
 .n-pill.line span{background:#0a0a0a;color:#fff}
+.ab-keys{list-style:none;margin:0;padding:0;counter-reset:k}
+.ab-keys li{display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:28px 0;border-top:1px solid #e3e3e3}
+.ab-keys li:last-child{border-bottom:1px solid #e3e3e3}
+.ab-keys li::before{counter-increment:k;content:"0" counter(k);font-size:15px;font-weight:600;color:#999;padding-top:10px}
+.ab-keys h3{font-size:clamp(28px,3.2vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.ab-keys p{grid-column:2;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.5;color:#555;margin-top:12px!important;max-width:40em}
+.ab-keys-wrap{padding:clamp(24px,4vw,56px) 0 clamp(56px,8vw,112px)}
+.ab-keys-wrap .n-kicker{margin-bottom:18px}
 </style>'''
 
 
@@ -104,6 +112,15 @@ def build():
 {band('hero', [('https://res.cloudinary.com/dxhph3qls/image/upload/v1782802448/pexels-reneterp-12919233_r9as78.jpg', 'A guest with a glass of champagne in conversation at an evening event')])}
 
 <div class="n-wrap">
+  <section class="ab-keys-wrap" aria-labelledby="why-asked">
+    <p class="n-kicker" id="why-asked">Why we ask</p>
+    <ol class="ab-keys">
+      <li><h3>We found them, or someone recommended them.</h3><p>Every guest comes to us through our own research or a trusted introduction. Nobody is on the list by accident.</p></li>
+      <li><h3>They\u2019re one step from someone we know.</h3><p>Our guests sit close to the network already: a colleague of a former guest, a partner, a peer someone vouched for.</p></li>
+      <li><h3>They work in a moving industry, full of complexity and regulation.</h3><p>Finance, fintech and B2B change every quarter. The people who find their way through it have the most to teach.</p></li>
+    </ol>
+  </section>
+
 {era('Who we ask.', """
       <p class="ab-lead">Not the loudest voices. The most useful ones.</p>
       <p>We invite the people their peers call when something is hard. The ones who built the process, defended it in front of a regulator and rebuilt it when the rules changed.</p>
@@ -115,9 +132,10 @@ def build():
 
 <div class="n-wrap">
 {era('Why now.', """
-      <p class="ab-lead">Generic content is now free. Judgment isn\u2019t.</p>
-      <p>Feeds are full of polished posts that anyone, or anything, could have written. Readers can tell. The voices they trust are the practitioners willing to speak plainly about the work.</p>
-      <p>Every field also needs people who carry it forward. One conversation passes that knowledge on to people the speaker will never meet.</p>""", first=True)}
+      <p class="ab-lead">Never has a whole industry changed this fast.</p>
+      <p>Jobs, teams and entire organisational structures are being redrawn at the same time. What keeps people on top of change this dramatic is each other: the conversations, the shared lessons, the peer who is one call away.</p>
+      <p>Visibility has also become one of the clearest signs of who leads a profession. The people others look to are the ones whose thinking they can actually see.</p>
+      <p>That is why a human point of view, built over years in the industry, is worth developing, keeping sharp and sharing.</p>""", first=True)}
 
 {era('What it gives<br>the leader.', items([
     ('A name next to the expertise.', 'Proof of how they think, beyond what any CV or title can show.'),

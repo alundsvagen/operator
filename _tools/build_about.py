@@ -29,7 +29,7 @@ CSS = '''<style>
 .about-band img{width:100%;height:100%;object-fit:cover;border-radius:18px;background:#eee}
 .about-band.two{grid-template-columns:1fr 1fr}
 .about-band.three{grid-template-columns:1.3fr 1fr 1fr}
-.about-band.hero img{aspect-ratio:21/9}
+.about-band.hero img{aspect-ratio:21/9;object-position:center 35%}
 .about-band.two img{aspect-ratio:4/3}
 .about-band.three img{aspect-ratio:3/4}
 .about-band figcaption{grid-column:1/-1;font-size:.85rem;color:#737373;margin-top:-2px}
@@ -86,7 +86,7 @@ def build():
     </header>
   </div>
 
-  {band('hero', [('/img/build-day-3.webp', 'Builders, mentors and jury at the Embedded Finance Build Day in Stockholm')], 'Embedded Finance Build Day, Stockholm, August 2026.')}
+  {band('hero', [('https://res.cloudinary.com/dxhph3qls/image/upload/v1782802448/pexels-reneterp-12919233_r9as78.jpg', 'A guest with a glass of champagne in conversation at an evening event')])}
 
   <div class="post-wrap">
     <section class="post-answer" aria-labelledby="short-answer">

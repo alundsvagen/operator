@@ -105,16 +105,11 @@
 
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/wrapped.css">
 </head>
 <body class="bg-white text-neutral-900">
 
-<style>
-.gl-avatar{width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:#fff;background:#0a0a0a;flex:none}
-.gl-card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease}
-.gl-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
-.gl-new{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgb(0,113,63)}
-</style><header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
   <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
     <a href="/" class="font-bold text-2xl tracking-tight whitespace-nowrap">Operator Network</a>
     <nav class="hidden lg:flex items-center gap-7" aria-label="Main">
@@ -139,120 +134,89 @@
       </details>
     </div>
   </div>
-</header>
-<main id="main">
-<section class="max-w-6xl mx-auto px-6 pt-16 pb-10">
-  <div class="reveal flex flex-wrap gap-3 mb-8">
-    <a href="/guests/" class="badge">All guests →</a>
-    <span class="badge badge-quiet">Stockholm Growth and Fintech Podcast</span>
+</header><main id="main" class="bg-black">
+<section class="w-dark" aria-labelledby="w-hero-title">
+  <div class="w-blobs" aria-hidden="true"><span></span><span></span><span></span></div><div class="w-grain" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-14">
+    <p class="w-kicker">Stockholm Growth and Fintech Podcast</p>
+    <h1 id="w-hero-title" class="w-h1 mt-6">The Guest<br><span class="w-underline">List.</span></h1>
+    <p class="w-lead mt-8">Leaders Across Europe Operating in the Financial Services Industry. Everyone who has taken a seat at the table, newest first.</p>
+    <div class="flex flex-wrap gap-3 mt-8"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener" class="w-btn w-btn-light">Listen on Substack <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><a href="/guests/" class="w-btn w-btn-line">All guests</a><a href="/guests/belonging-economy.html" class="w-btn w-btn-line">The Belonging Economy guests</a></div>
+    <div class="mt-14"><dl class="w-stats w-in"><div class="w-stat"><dd class="w-num w-c1" data-count="5">5</dd><dt><p>guests so far</p></dt></div><div class="w-stat"><dd class="w-num w-c2" data-count="1,568">1,568</dd><dt><p>subscribers</p></dt></div><div class="w-stat"><dd class="w-num w-c3" data-count="96%">96%</dd><dt><p>on a work email</p></dt></div><div class="w-stat"><dd class="w-num w-c4" data-count="740">740</dd><dt><p>organisations</p></dt></div></dl></div>
   </div>
-  <h1 class="reveal text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.02]">The Guest List</h1>
-  <p class="reveal text-xl text-neutral-600 mt-6 max-w-2xl" style="--delay:.1s">Leaders Across Europe Operating in the Financial Services Industry. Here's everyone who has taken a seat at the table, newest first.</p>
-  <div class="reveal flex flex-wrap gap-3 mt-8" style="--delay:.15s">
-    <a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-6 py-3 rounded-full">Listen on Substack <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-  </div>
-</section>
-
-<section class="max-w-6xl mx-auto px-6 pb-6">
-  <div class="grid sm:grid-cols-3 gap-4">
-    <img class="reveal img-pop rounded-3xl w-full aspect-[4/3] object-cover bg-neutral-200" style="--delay:0.00s" src="https://res.cloudinary.com/dxhph3qls/image/upload/v1782738045/Frame_24_re4rdo.png" alt="Guests seated at an Operator Network panel discussion" loading="eager">
-    <img class="reveal img-pop rounded-3xl w-full aspect-[4/3] object-cover bg-neutral-200" style="--delay:0.08s" src="https://res.cloudinary.com/dxhph3qls/image/upload/v1782738044/Frame_20_xu6ebv.png" alt="Close-up of executives in conversation at an Operator Network event" loading="lazy">
-    <img class="reveal img-pop rounded-3xl w-full aspect-[4/3] object-cover bg-neutral-200" style="--delay:0.16s" src="https://res.cloudinary.com/dxhph3qls/image/upload/v1782738045/Frame_25_ar3oao.png" alt="Executives around a dinner table" loading="lazy">
-  </div>
-</section>
-
-<section class="max-w-6xl mx-auto px-6 py-10">
-  <dl class="reveal grid grid-cols-1 sm:grid-cols-3 gap-px bg-neutral-200 border rounded-3xl overflow-hidden">
-    <div class="bg-white p-7"><dd class="stat-num">5</dd><dd class="text-neutral-600 mt-2">guests so far</dd></div>
-    <div class="bg-white p-7"><dd class="stat-num">1,568</dd><dd class="text-neutral-600 mt-2">subscribers</dd></div>
-    <div class="bg-white p-7"><dd class="stat-num">13 December</dd><dd class="text-neutral-600 mt-2">newest episode</dd></div>
-  </dl>
-  <p class="reveal text-sm text-neutral-400 mt-4">Updated 20 December 2026.</p>
-</section>
-
-<section class="max-w-6xl mx-auto px-6 py-8" aria-labelledby="list-title">
-  <h2 id="list-title" class="reveal text-3xl md:text-4xl font-bold tracking-tight">On the show</h2>
-  <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-      <li class="reveal gl-card border rounded-3xl p-7 bg-white flex flex-col">
-        <p class="gl-new mb-3">New episode</p><div class="flex items-center gap-4">
-          <span class="gl-avatar" aria-hidden="true">JK</span>
-          <div>
-            <h3 class="text-xl font-semibold tracking-tight">Jan Korte</h3>
-            <p class="text-neutral-600 mt-1"><a class="ink-link" href="https://handelskammer-hamburg.de" target="_blank" rel="noopener">Handelskammer-hamburg</a></p>
-          </div>
-        </div>
-        
-        <p class="mt-auto pt-6"><a class="font-medium inline-flex items-center gap-2 hover:underline" href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">Hamburg as a financial centre <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time class="block text-sm text-neutral-500 mt-1" datetime="2026-12-13">13 December 2026</time></p>
-      </li>
-      <li class="reveal gl-card border rounded-3xl p-7 bg-white flex flex-col">
-        <p class="gl-new mb-3">New episode</p><div class="flex items-center gap-4">
-          <span class="gl-avatar" aria-hidden="true">SS</span>
-          <div>
-            <h3 class="text-xl font-semibold tracking-tight">Simon Seiter</h3>
-            <p class="text-neutral-600 mt-1"><a class="ink-link" href="https://allunity.com" target="_blank" rel="noopener">All Unity</a></p>
-          </div>
-        </div>
-        
-        <p class="mt-auto pt-6"><a class="font-medium inline-flex items-center gap-2 hover:underline" href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">All Unity: Stablecoins <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time class="block text-sm text-neutral-500 mt-1" datetime="2026-11-29">29 November 2026</time></p>
-      </li>
-      <li class="reveal gl-card border rounded-3xl p-7 bg-white flex flex-col">
-        <p class="gl-new mb-3">New episode</p><div class="flex items-center gap-4">
-          <span class="gl-avatar" aria-hidden="true">KG</span>
-          <div>
-            <h3 class="text-xl font-semibold tracking-tight">Karl-Johan Gaverus</h3>
-            <p class="text-neutral-600 mt-1"><a class="ink-link" href="https://allunity.com" target="_blank" rel="noopener">All Unity</a></p>
-          </div>
-        </div>
-        
-        <p class="mt-auto pt-6"><a class="font-medium inline-flex items-center gap-2 hover:underline" href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">All Unity: Stablecoins <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time class="block text-sm text-neutral-500 mt-1" datetime="2026-11-29">29 November 2026</time></p>
-      </li>
-      <li class="reveal gl-card border rounded-3xl p-7 bg-white flex flex-col">
-        <div class="flex items-center gap-4">
-          <span class="gl-avatar" aria-hidden="true">CC</span>
-          <div>
-            <h3 class="text-xl font-semibold tracking-tight">Chris Crespo</h3>
-            <p class="text-neutral-600 mt-1"><a class="ink-link" href="https://nordicfintechmagazine.com" target="_blank" rel="noopener">Nordic Fintech Magazine</a></p>
-          </div>
-        </div>
-        
-        <p class="mt-auto pt-6"><a class="font-medium inline-flex items-center gap-2 hover:underline" href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">Listen to the episode <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time class="block text-sm text-neutral-500 mt-1" datetime="2026-11-22">22 November 2026</time></p>
-      </li>
-      <li class="reveal gl-card border rounded-3xl p-7 bg-white flex flex-col">
-        <div class="flex items-center gap-4">
-          <span class="gl-avatar" aria-hidden="true">AZ</span>
-          <div>
-            <h3 class="text-xl font-semibold tracking-tight">Anastasia Zencika</h3>
-            <p class="text-neutral-600 mt-1"><a class="ink-link" href="https://evotym.com" target="_blank" rel="noopener">Evotym</a></p>
-          </div>
-        </div>
-        
-        <p class="mt-auto pt-6"><a class="font-medium inline-flex items-center gap-2 hover:underline" href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">The Future of the Fintech Workforce <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time class="block text-sm text-neutral-500 mt-1" datetime="2026-11-15">15 November 2026</time></p>
-      </li>
-  </ol>
-</section>
-
-<section class="max-w-6xl mx-auto px-6 py-14">
-  <div class="reveal grid md:grid-cols-2 gap-10 border rounded-3xl px-8 md:px-12 py-10">
-    <div>
-      <p class="kicker">How guests are invited</p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-3">Same table. Everyone knows who's there.</h2>
+</section><section class="w-dark" aria-labelledby="w-guests-title">
+  <div class="w-blobs soft" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="w-kicker lime">On the record</p>
+        <h2 id="w-guests-title" class="w-h2 mt-5">On the show.</h2>
+      </div>
+      
     </div>
-    <div class="text-lg text-neutral-700 space-y-4">
+    <div class="mt-12">
+    <ol class="w-cards">
+      <li class="wcard w-in s1" style="--d:0.00s">
+        <div class="wcard-art"><span class="wcard-ini" aria-hidden="true">JK</span><span class="wcard-rank">#01</span><span class="wcard-new">NEW</span></div>
+        <div class="wcard-body">
+          <p class="wcard-show">Stockholm Growth &amp; Fintech</p>
+          <h3>Jan Korte</h3>
+          <p class="wcard-co"><a href="https://handelskammer-hamburg.de" target="_blank" rel="noopener">Handelskammer-hamburg</a></p>
+          <p class="wcard-ep"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">Hamburg as a financial centre <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time datetime="2026-12-13">13 December 2026</time></p>
+        </div>
+      </li>
+      <li class="wcard w-in s2" style="--d:0.07s">
+        <div class="wcard-art"><span class="wcard-ini" aria-hidden="true">SS</span><span class="wcard-rank">#02</span><span class="wcard-new">NEW</span></div>
+        <div class="wcard-body">
+          <p class="wcard-show">Stockholm Growth &amp; Fintech</p>
+          <h3>Simon Seiter</h3>
+          <p class="wcard-co"><a href="https://allunity.com" target="_blank" rel="noopener">All Unity</a></p>
+          <p class="wcard-ep"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">All Unity: Stablecoins <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time datetime="2026-11-29">29 November 2026</time></p>
+        </div>
+      </li>
+      <li class="wcard w-in s3" style="--d:0.14s">
+        <div class="wcard-art"><span class="wcard-ini" aria-hidden="true">KG</span><span class="wcard-rank">#03</span><span class="wcard-new">NEW</span></div>
+        <div class="wcard-body">
+          <p class="wcard-show">Stockholm Growth &amp; Fintech</p>
+          <h3>Karl-Johan Gaverus</h3>
+          <p class="wcard-co"><a href="https://allunity.com" target="_blank" rel="noopener">All Unity</a></p>
+          <p class="wcard-ep"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">All Unity: Stablecoins <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time datetime="2026-11-29">29 November 2026</time></p>
+        </div>
+      </li>
+      <li class="wcard w-in s4" style="--d:0.21s">
+        <div class="wcard-art"><span class="wcard-ini" aria-hidden="true">CC</span><span class="wcard-rank">#04</span></div>
+        <div class="wcard-body">
+          <p class="wcard-show">Stockholm Growth &amp; Fintech</p>
+          <h3>Chris Crespo</h3>
+          <p class="wcard-co"><a href="https://nordicfintechmagazine.com" target="_blank" rel="noopener">Nordic Fintech Magazine</a></p>
+          <p class="wcard-ep"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">Listen to the episode <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time datetime="2026-11-22">22 November 2026</time></p>
+        </div>
+      </li>
+      <li class="wcard w-in s5" style="--d:0.00s">
+        <div class="wcard-art"><span class="wcard-ini" aria-hidden="true">AZ</span><span class="wcard-rank">#05</span></div>
+        <div class="wcard-body">
+          <p class="wcard-show">Stockholm Growth &amp; Fintech</p>
+          <h3>Anastasia Zencika</h3>
+          <p class="wcard-co"><a href="https://evotym.com" target="_blank" rel="noopener">Evotym</a></p>
+          <p class="wcard-ep"><a href="https://stockholmgrowthfintech.substack.com/" target="_blank" rel="noopener">The Future of the Fintech Workforce <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a><time datetime="2026-11-15">15 November 2026</time></p>
+        </div>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section><section class="w-dark" aria-labelledby="w-how-title">
+  <div class="max-w-7xl mx-auto px-6 py-16 border-t border-white/10 grid md:grid-cols-2 gap-10">
+    <div>
+      <p class="w-kicker cyan">How guests are invited</p>
+      <h2 id="w-how-title" class="text-3xl md:text-5xl font-black tracking-tight mt-5">Same table.<br>Everyone knows who's there.</h2>
+    </div>
+    <div class="w-lead space-y-4">
       <p>Every guest is invited by name, for a topic they care about, and knows who else is on the episode before they say yes. There's no sales pitch on the show, and anyone can say no.</p>
-      <p>The podcasts are produced by <a class="ink-link" href="https://alexandrastudio.se/">Alexandra Studio</a> and supported by companies who join episodes as named guests. If a company is on the episode, it's in the invite.</p>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-6xl mx-auto px-6 pb-14">
-  <div class="reveal bg-neutral-950 text-white rounded-3xl px-8 md:px-12 py-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-    <div>
-      <p class="text-3xl md:text-4xl font-bold tracking-tight">Know someone who should be on the list?</p>
-      <p class="text-neutral-400 mt-3 max-w-xl">We look for operators with real stories: what they built, what broke, what they'd do differently. Suggest a guest, or yourself.</p>
-    </div>
-    <div class="flex flex-wrap gap-3">
-      <a href="https://form.fillout.com/t/7T2cPRHJoZus" target="_blank" rel="noopener" class="btn-pop inline-flex items-center justify-center bg-white text-black text-sm font-medium px-6 py-3 rounded-full whitespace-nowrap">Suggest a guest</a>
-      <a href="/guests/belonging-economy.html" class="btn-pop inline-flex items-center justify-center border border-white/40 text-white text-sm font-medium px-6 py-3 rounded-full whitespace-nowrap">Belonging Economy Podcast guests</a>
+      <p>The podcasts are produced by <a class="underline underline-offset-4" href="https://alexandrastudio.se/">Alexandra Studio</a> and supported by companies who join episodes as named guests. If a company is on the episode, it's in the invite.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="https://form.fillout.com/t/7T2cPRHJoZus" target="_blank" rel="noopener" class="w-btn w-btn-lime">Suggest a guest <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="https://form.fillout.com/t/8Kw4Rm7shNus" target="_blank" rel="noopener" class="w-btn w-btn-line">Join the membership</a>
+      </div>
     </div>
   </div>
 </section>
@@ -338,7 +302,7 @@
   </div>
 </footer>
 
-
+<script src="/dir/wrapped.js" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var targets = document.querySelectorAll('.reveal');

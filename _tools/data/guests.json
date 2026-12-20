@@ -12,7 +12,8 @@
     "company_url": "https://handelskammer-hamburg.de",
     "episode": "Hamburg as a financial centre",
     "episode_url": "https://stockholmgrowthfintech.substack.com/",
-    "date": "2026-12-13"
+    "date": "2026-12-13",
+    "photo": ""
    },
    {
     "name": "Simon Seiter",
@@ -20,7 +21,8 @@
     "company_url": "https://allunity.com",
     "episode": "All Unity: Stablecoins",
     "episode_url": "https://stockholmgrowthfintech.substack.com/",
-    "date": "2026-11-29"
+    "date": "2026-11-29",
+    "photo": ""
    },
    {
     "name": "Karl-Johan Gaverus",
@@ -28,7 +30,8 @@
     "company_url": "https://allunity.com",
     "episode": "All Unity: Stablecoins",
     "episode_url": "https://stockholmgrowthfintech.substack.com/",
-    "date": "2026-11-29"
+    "date": "2026-11-29",
+    "photo": ""
    },
    {
     "name": "Chris Crespo",
@@ -36,7 +39,8 @@
     "company_url": "https://nordicfintechmagazine.com",
     "episode": "Listen to the episode",
     "episode_url": "https://stockholmgrowthfintech.substack.com/",
-    "date": "2026-11-22"
+    "date": "2026-11-22",
+    "photo": ""
    },
    {
     "name": "Anastasia Zencika",
@@ -44,8 +48,27 @@
     "company_url": "https://evotym.com",
     "episode": "The Future of the Fintech Workforce",
     "episode_url": "https://stockholmgrowthfintech.substack.com/",
-    "date": "2026-11-15"
+    "date": "2026-11-15",
+    "photo": ""
    }
+  ],
+  "stats": [
+   [
+    "1,568",
+    "subscribers"
+   ],
+   [
+    "96%",
+    "on a work email"
+   ],
+   [
+    "740",
+    "organisations"
+   ],
+   [
+    "193",
+    "readers at 53 banks"
+   ]
   ]
  },
  "belonging-economy": {
@@ -61,7 +84,8 @@
     "company_url": "https://www.meetup.com/ai-club-nordics/",
     "episode": "Listen to the episode",
     "episode_url": "https://belongingeconomy.substack.com/",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "photo": "https://res.cloudinary.com/dxhph3qls/image/upload/v1786524142/Charles_Arvidsson_unxbil.png"
    },
    {
     "name": "Gustaf Garnow",
@@ -69,16 +93,37 @@
     "company_url": "https://headless.design/portfolio",
     "episode": "Listen to the episode",
     "episode_url": "https://belongingeconomy.substack.com/",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "photo": ""
    },
    {
-    "name": "Heather Baker⁠",
+    "name": "Heather Baker",
     "company": "More Leads",
     "company_url": "https://moreleads.substack.com",
     "episode": "Listen to the episode",
     "episode_url": "https://belongingeconomy.substack.com/",
-    "date": "2026-11-12"
+    "date": "2026-11-12",
+    "photo": ""
    }
+  ],
+  "stats": [
+   [
+    "470",
+    "subscribers"
+   ],
+   [
+    "96%",
+    "on a work email"
+   ],
+   [
+    "351",
+    "organisations"
+   ],
+   [
+    "62%",
+    "opened an issue in the last 30 days"
+   ]
   ]
- }
+ },
+ "stats_date": "7 December 2026"
 }

@@ -8,10 +8,10 @@
   "guests": [
    {
     "name": "Jan Korte",
-    "company": "Handelskammer-hamburg",
+    "company": "Handelskammer Hamburg",
     "company_url": "https://handelskammer-hamburg.de",
-    "episode": "Hamburg as a financial centre",
-    "episode_url": "https://stockholmgrowthfintech.substack.com/",
+    "episode": "Opportunities for Nordic Fintechs in Hamburg",
+    "episode_url": "https://stockholmgrowthfintech.substack.com/p/opportunities-for-nordic-fintechs",
     "date": "2026-12-13",
     "photo": ""
    },
@@ -19,8 +19,8 @@
     "name": "Simon Seiter",
     "company": "All Unity",
     "company_url": "https://allunity.com",
-    "episode": "All Unity: Stablecoins",
-    "episode_url": "https://stockholmgrowthfintech.substack.com/",
+    "episode": "Money Upgraded: Rethinking the Future of Payments",
+    "episode_url": "https://stockholmgrowthfintech.substack.com/p/money-upgraded-rethinking-the-future",
     "date": "2026-11-29",
     "photo": ""
    },
@@ -28,8 +28,8 @@
     "name": "Karl-Johan Gaverus",
     "company": "All Unity",
     "company_url": "https://allunity.com",
-    "episode": "All Unity: Stablecoins",
-    "episode_url": "https://stockholmgrowthfintech.substack.com/",
+    "episode": "Money Upgraded: Rethinking the Future of Payments",
+    "episode_url": "https://stockholmgrowthfintech.substack.com/p/money-upgraded-rethinking-the-future",
     "date": "2026-11-29",
     "photo": ""
    },
@@ -37,8 +37,8 @@
     "name": "Chris Crespo",
     "company": "Nordic Fintech Magazine",
     "company_url": "https://nordicfintechmagazine.com",
-    "episode": "Listen to the episode",
-    "episode_url": "https://stockholmgrowthfintech.substack.com/",
+    "episode": "Is Stockholm the Nordic Capital of Fintech?",
+    "episode_url": "https://stockholmgrowthfintech.substack.com/p/is-stockholm-the-nordic-capital-of",
     "date": "2026-11-22",
     "photo": ""
    },
@@ -46,8 +46,8 @@
     "name": "Anastasia Zencika",
     "company": "Evotym",
     "company_url": "https://evotym.com",
-    "episode": "The Future of the Fintech Workforce",
-    "episode_url": "https://stockholmgrowthfintech.substack.com/",
+    "episode": "Agents in the Fintech Workforce",
+    "episode_url": "https://stockholmgrowthfintech.substack.com/p/agents-in-the-fintech-workforce",
     "date": "2026-11-15",
     "photo": ""
    }
@@ -100,8 +100,8 @@
     "name": "Heather Baker",
     "company": "More Leads",
     "company_url": "https://moreleads.substack.com",
-    "episode": "Listen to the episode",
-    "episode_url": "https://belongingeconomy.substack.com/",
+    "episode": "My Last Sale",
+    "episode_url": "https://belongingeconomy.substack.com/p/my-last-sale-with-alexandra-grisanti",
     "date": "2026-11-12",
     "photo": ""
    }

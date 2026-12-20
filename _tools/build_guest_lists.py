@@ -198,10 +198,10 @@ def numbers(items):
 
 def home_numbers():
     work = next((v for s in SHOWS.values() for v, l in s.get('stats', []) if 'work email' in l), '')
-    banks = next((v for s in SHOWS.values() for v, l in s.get('stats', []) if 'banks' in l), '')
+    banks = next(((v, l) for s in SHOWS.values() for v, l in s.get('stats', []) if 'banks' in l), None)
     items = [(f'{total_subscribers():,}', 'subscribers across two shows')]
     if banks:
-        items.append((banks, 'readers at 53 banks'))
+        items.append(banks)
     items.append((str(len(TOPICS)), 'topics covered'))
     if work:
         items.append((work, 'of subscribers on a work email'))

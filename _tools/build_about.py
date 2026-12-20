@@ -14,6 +14,11 @@ from site_chrome import ROOT, SITE, E, head, header, tail
 DATA = json.loads((ROOT / '_tools' / 'data' / 'guests.json').read_text(encoding='utf-8'))
 SHOWS = {k: v for k, v in DATA.items() if isinstance(v, dict) and 'guests' in v}
 GUESTS = sorted((g for s in SHOWS.values() for g in s['guests']), key=lambda g: g.get('date', ''), reverse=True)
+SGF = dict((l, v) for v, l in SHOWS['stockholm-growth-fintech'].get('stats', []))
+BANKS = next(((v, l) for v, l in SHOWS['stockholm-growth-fintech'].get('stats', []) if 'banks' in l), ('', ''))
+WORK = SGF.get('on a work email', '')
+ORGS = SGF.get('organisations', '')
+STATS_DATE = DATA.get('stats_date', '')
 TOTAL = sum(int(v.replace(',', '')) for s in SHOWS.values() for v, l in s.get('stats', []) if l == 'subscribers')
 YES = ('mailto:alexandra@alexandrastudio.se?subject=Yes%2C%20I%27d%20like%20to%20join%20the%20podcast'
        '&body=Hi%20Alexandra%2C%0A%0AI%27d%20like%20to%20join.%20A%20topic%20I%20care%20about%3A%20')
@@ -134,14 +139,14 @@ def build():
     </ul>
 
     <h2 id="who-listens">Who listens</h2>
-    <p>The two shows reach {TOTAL:,} subscribers. Stockholm Growth &amp; Fintech alone is read by <strong>193 people at 53 banks</strong>, including 89 at Nordic and Baltic banks, and 96% of subscribers use a work email address. They are our guests\u2019 peers, future colleagues and the people who will cite them.</p>
+    <p>The two shows reach {TOTAL:,} subscribers. Stockholm Growth &amp; Fintech alone has <strong>{BANKS[0]} {BANKS[1]}</strong>, and {WORK} of subscribers use a work email address. They are our guests\u2019 peers, future colleagues and the people who will cite them.</p>
     <div class="post-stats">
       <div class="post-stat"><b>{TOTAL:,}</b><span>subscribers across two shows</span></div>
-      <div class="post-stat"><b>193</b><span>readers at 53 banks</span></div>
-      <div class="post-stat"><b>96%</b><span>on a work email</span></div>
-      <div class="post-stat"><b>740</b><span>organisations reading Stockholm Growth &amp; Fintech</span></div>
+      <div class="post-stat"><b>{BANKS[0]}</b><span>{BANKS[1]}</span></div>
+      <div class="post-stat"><b>{WORK}</b><span>on a work email</span></div>
+      <div class="post-stat"><b>{ORGS}</b><span>organisations reading Stockholm Growth &amp; Fintech</span></div>
     </div>
-    <p style="font-size:.9rem;color:#737373">Counted from the Substack subscriber exports, 7 December 2026.</p>
+    <p style="font-size:.9rem;color:#737373">Counted from the Substack subscriber exports, {STATS_DATE}.</p>
 
     <h2 id="company">In good company</h2>
     <p>Recent guests on the list:</p>

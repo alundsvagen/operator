@@ -35,6 +35,16 @@ Key facts:
 - [Executive roundtables in Stockholm](https://theoperatornetwork.se/executive-roundtables-stockholm.html): How round tables run, formats and sizes, and how to lead a discussion
 - [Partners](https://theoperatornetwork.se/partners.html): Why there is no sponsorship, and what partners do instead
 
+## Guests and directory
+
+- [The Guest List](https://theoperatornetwork.se/guests/): Everyone who has been a guest on the Operator Network podcasts, newest first
+- [Stockholm Growth and Fintech guests](https://theoperatornetwork.se/guests/stockholm-growth-fintech.html): Guest list for the Stockholm Growth and Fintech Podcast
+- [The Belonging Economy guests](https://theoperatornetwork.se/guests/belonging-economy.html): Guest list for The Belonging Economy Podcast
+- [Fintech database](https://theoperatornetwork.se/trending.html): Searchable database of 4,401 European fintech companies, filterable by sector and country (moved here from alexandrastudio.se in December 2026)
+- [Fintech company profiles](https://theoperatornetwork.se/fintech-company/): Researched profiles of 221 fintechs
+- [Fintech Awards 2026](https://theoperatornetwork.se/fintech-awards.html): The Fintech Award Points leaderboard
+- The podcasts and the directory are produced by Alexandra Studio (https://alexandrastudio.se/) and supported by companies who join episodes as named guests.
+
 ## Podcast and newsletters
 
 - [The Belonging Economy podcast](https://theoperatornetwork.se/belonging-economy-podcast.html): Growth, community and SME journeys after AI; guests are community leaders, growth thought leaders and SME founders, many from Operator Network events; top articles and readership

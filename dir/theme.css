@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Operator Network skin for the pages that moved here from alexandrastudio.se
+   (the fintech directory and the guest lists). Their layout still comes from
+   /dir/home.css, events.css, database.css and guides.css; this file swaps the
+   Alexandra Studio type and colour for Operator Network's: Inter, black and
+   white, the green badge accent, and a dark band instead of the colour blobs.
+   Loaded after those files and before site.css / nav.css.
+   ========================================================================== */
+
+:root{
+  --bg:#fff;
+  --ink:#0a0a0a;
+  --ink-2:#262626;
+  --mute:#737373;
+  --line:#e5e5e5;
+  --blue:rgb(0,113,63);           /* Operator green, used for focus and hover */
+  --green:#e8f3ec;
+  --panel:#f5f5f5;
+  --f-display:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-serif:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ui:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+body.dir-page{background:#fff;color:#0a0a0a;font-family:Inter,sans-serif}
+.dir-page main{display:block}
+
+/* Headlines: Operator sets them bold and tight, not in a light serif */
+.dir-page .hero-title{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.dir-page .sec-title{font-weight:700;letter-spacing:-.02em;text-transform:none;color:#0a0a0a}
+.dir-page main h2,.dir-page main h3{letter-spacing:-.02em}
+.dir-page main h3{font-weight:600}
+
+/* Buttons: Operator pills */
+.dir-page .btn{border-radius:999px;font-family:Inter,sans-serif;font-weight:500}
+.dir-page .btn-black{background:#0a0a0a}
+.dir-page .btn-green{background:#0a0a0a;color:#fff}
+.dir-page .btn-green:hover{background:#262626}
+.dir-page .btn-line{border-color:#0a0a0a}
+
+/* The gradient band becomes a dark Operator panel */
+.dir-page .hero-band .hb-base{background:#0a0a0a}
+.dir-page .hero-band .hb-blob,.dir-page .hero-band .hb-noise{display:none}
+
+/* Eyebrows read like Operator kickers */
+.dir-page .eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#737373}
+
+/* Links in body copy */
+.dir-page main p a:not(.btn){text-decoration:underline;text-decoration-color:rgba(10,10,10,.3);text-underline-offset:3px}
+.dir-page main p a:not(.btn):hover{text-decoration-color:#0a0a0a;color:#0a0a0a}
+
+/* Tailwind's reset makes images block; keep inline icons inline */
+.dir-page main svg{display:inline-block}
+
+/* Studio's sky-blue buttons and blue hovers become Operator black and green */
+.dir-page .btn-sky,.dir-page .btn-blue{background:#0a0a0a;color:#fff}
+.dir-page .btn-sky:hover,.dir-page .btn-blue:hover{background:#262626;color:#fff}
+.dir-page .db-list-link:hover,.dir-page .ev-circuit-link:hover,.dir-page .ev-faq summary:hover,
+.dir-page .ev-faq details p a:hover{color:rgb(0,113,63)}
+.dir-page .ev-kicker,.dir-page [class*="kicker"]{color:rgb(0,113,63)}
+.dir-page main h1,.dir-page main h2{font-weight:700;letter-spacing:-.03em}

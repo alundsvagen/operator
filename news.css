@@ -223,6 +223,9 @@ a.n-hover:hover .n-h1,a.n-hover:hover .n-h2,a.n-hover:hover .n-h3{color:#3a3a3a;
 
 /* ---------- sticky header: shrinks once the page scrolls ---------- */
 .mast{position:sticky;top:0;z-index:60}
+/* the header changes height when it shrinks: stop the browser shifting the
+   scroll position to compensate, which made the header flip back and forth */
+html,body{overflow-anchor:none}
 .mast-top,.mast-logo,.mast-nav,.mast-ticker{transition:padding .3s ease,font-size .3s ease,height .3s ease,opacity .2s ease}
 .mast.is-compact .mast-top{padding:10px 0 8px}
 .mast.is-compact .mast-logo{font-size:clamp(22px,2.6vw,32px)}

@@ -485,6 +485,7 @@ def build_trending():
          "hasPart": [{"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".db-locked"}]
                     + [{"@type": "WebPage", "name": hub_title(h)[1], "url": SITE + hub_url(h)} for h in HUBS]},
         {"@type": "Dataset", "name": "Operator Network fintech database", "description": desc, "url": SITE + path,
+         "license": "https://creativecommons.org/licenses/by/4.0/",
          "creator": {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Alexandra Studio", "url": f"{SITE}/"},
          "isBasedOn": SOURCE_URL, "dateModified": "2026-11-10",
          "spatialCoverage": "Europe", "variableMeasured": ["Company", "Sector", "Country", "City", "Founding year", "Fintech Award Points"]},

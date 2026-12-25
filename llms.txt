@@ -1,6 +1,6 @@
 # Operator Network
 
-> The Operator Network is Stockholm's executive tech network for SaaS, AI and fintech founders, C-suite executives, operators and investors. It meets in real life, in small invite-only rooms: dinners, demo nights, CEO, CFO and CMO breakfasts, and build days (its Insider Events). People join the membership (https://form.fillout.com/t/8Kw4Rm7shNus) or apply to individual events on Luma, where the host approves each seat. Companies that want to host a room or get visibility go to Alexandra Studio. Its podcast, The Belonging Economy, is about the post-AI world and why people are meeting in real life again. It is run by Alexandra Grisanti, who also runs the B2B growth studio Alexandra Studio. It is produced by Alexandra Studio and supported by companies who join as named guests.
+> The Operator Network is Stockholm's executive tech network for SaaS, AI and fintech founders, C-suite executives, operators and investors. It meets in real life, in small invite-only rooms: dinners, demo nights, CEO, CFO and CMO breakfasts, and build days (its Insider Events). People join the membership (https://form.fillout.com/t/8Kw4Rm7shNus) or apply to individual events on Luma, where the host approves each seat. Companies that want to host a room or get visibility go to Alexandra Studio. It publishes two podcasts: The Finance Podcast (Stockholm Growth & Fintech), a Nordic fintech podcast on growth, regulation and go-to-market, and The SME Podcast (The Belonging Economy) on growth and community for small and medium-sized businesses after AI. It also runs a free Fintech Company Directory: a searchable list of 4,401 European fintech companies, 621 of them in the Nordics. It is run by Alexandra Grisanti, who also runs the B2B growth studio Alexandra Studio. It is produced by Alexandra Studio and supported by companies who join as named guests.
 
 Key facts:
 
@@ -8,7 +8,7 @@ Key facts:
 - Who it's for: founders, C-suite executives, operators, investors, managers and senior specialists in SaaS, AI and fintech in Stockholm.
 - Size: a core community of more than 100 people, in a wider network of more than 200 in Stockholm (October 2026).
 - Joining: join the membership (https://form.fillout.com/t/8Kw4Rm7shNus), or apply to individual events on Luma, ideally two weeks ahead; the host approves every seat. Event notifications: https://form.fillout.com/t/6ToGZDew52us.
-- Produced by Alexandra Studio and supported by companies who join as named guests. Companies that want a room with specific buyers host it through Alexandra Studio (https://alexandrastudio.se/insider-events.html), under the company's own name; Alexandra Studio inquiries go to alexandra@alexandrastudio.se.
+- Produced by Alexandra Studio and supported by companies who join as named guests. Companies that want a room with specific buyers host it through Alexandra Studio (https://alexandrastudio.se/), under the company's own name; Alexandra Studio inquiries go to alexandra@alexandrastudio.se.
 - Why in person: the network's thesis is that AI has made online signals cheap (automated traffic passed human traffic on the web in 2024; about half of new web articles are mostly AI-written), so trust is moving to small, in-person rooms.
 - Past events (Stockholm): End of Year Town Hall at BDO on 15 December 2026; Embedded Finance Build Day on 25 August 2026; CEO + CFO Breakfast on 4 September 2026.
 - Flagship past event: Embedded Finance Build Day, 25 August 2026, A House, Slussen, Stockholm: 44 builders, 15 teams, 15 working prototypes, 26 companies, with APIs from Open Payments and Zwapgrid and mentors from Danske Bank, Worldline and Froda.
@@ -42,7 +42,7 @@ Key facts:
 - [The Guest List](https://theoperatornetwork.se/guests/): Everyone who has been a guest on the Operator Network podcasts, newest first
 - [Stockholm Growth and Fintech guests](https://theoperatornetwork.se/guests/stockholm-growth-fintech.html): Guest list for the Stockholm Growth and Fintech Podcast
 - [The Belonging Economy guests](https://theoperatornetwork.se/guests/belonging-economy.html): Guest list for The Belonging Economy Podcast
-- [Fintech database](https://theoperatornetwork.se/trending.html): Searchable database of 4,401 European fintech companies, filterable by sector and country (moved here from alexandrastudio.se in December 2026)
+- [Fintech Company Directory](https://theoperatornetwork.se/trending.html): Nordic and European fintech companies list. Searchable database of 4,401 European fintech companies, filterable by sector and country (moved here from alexandrastudio.se in December 2026)
 - [Fintech company profiles](https://theoperatornetwork.se/fintech-company/): Researched profiles of 221 fintechs
 - [Fintech Awards 2026](https://theoperatornetwork.se/fintech-awards.html): The Fintech Award Points leaderboard
 - The podcasts and the directory are produced by Alexandra Studio (https://alexandrastudio.se/) and supported by companies who join episodes as named guests.
@@ -57,6 +57,6 @@ Key facts:
 ## Related
 
 - [Alexandra Studio](https://alexandrastudio.se/): Alexandra's B2B growth studio for fintech companies
-- [Alexandra Studio Insider Events](https://alexandrastudio.se/insider-events.html): For companies that want to host a room for their own buyers
-- [Who is Alexandra Grisanti?](https://alexandrastudio.se/who-is-alexandra-grisanti.html): Founder background
+- [Alexandra Studio Nordic GTM Sprint](https://alexandrastudio.se/nordic-gtm-sprint.html): A 90-day go-to-market sprint for fintech companies entering the Nordic market
+- [About Alexandra Grisanti](https://alexandrastudio.se/about.html): Founder background
 - [Operator Network on LinkedIn](https://www.linkedin.com/company/77188344)

@@ -73,7 +73,7 @@ def build():
     for t in TABS:
         tid, label, slug, code, kit, line = t
         path = '/' + PAGES[tid]
-        title = f'{label}: {ASHOW[code]} | Operator Network'
+        title = {'finance': 'The Finance Podcast: A Nordic Fintech Podcast from Stockholm | Operator Network', 'sme': 'The SME Podcast: Growth and Community for Nordic SMEs | Operator Network'}.get(tid, f'{label}: {ASHOW[code]} | Operator Network')
         desc = f'{line} Media kit, guest list and articles.'
         ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": ASHOW[code], "alternateName": label,
               "url": SITE + path, "sameAs": SHOWS[slug]['listen_url'], "description": line}

@@ -475,7 +475,7 @@ def build_json():
 
 def build_trending():
     path = '/trending.html'
-    title = f'Fintech Database: {fmt(TOTAL)} European Fintech Companies | Operator Network'
+    title = f'Fintech Companies List: {fmt(TOTAL)} European and Nordic Fintechs | Operator Network'
     desc = (f'Search {fmt(TOTAL)} European fintech companies by sector and country: payments, banking, lending, wealth, '
             f'insurtech, crypto and regtech, with {fmt(len(HUB_BY[("region","Nordics")]["rows"]))} in the Nordics.')
     ld = {"@context": "https://schema.org", "@graph": [
@@ -519,7 +519,7 @@ def build_trending():
 
   <section class="db-hero" aria-labelledby="db-title">
     <div class="wrap">
-      <h1 class="hero-title" id="db-title">Trending</h1>
+      <h1 class="hero-title" id="db-title">Fintech Company Directory</h1>
     </div>
   </section>
 

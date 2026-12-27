@@ -26,7 +26,7 @@ ALIASES = {'seb.se': 'sebx.io', 'sebgroup.com': 'sebx.io', 'nordea.dk': 'nordea.
            'britepayments.com': 'britepaymentgroup.com', 'sitoo.com': 'sitoo.se', 'flatpay.dk': 'flatpay.com',
            'trustly.com': 'trustly.net', 'tryg.dk': 'tryg.com', 'northmill.se': 'northmill.com',
            'payex.com': 'payex.se', 'silverflow.com': 'silverflow.co', 'basikon.io': 'basikon.com',
-           '2izii.com': '2izii.no'}
+           '2izii.com': '2izii.no', 'mynt.se': 'mynt.com', 'truesec.se': 'truesec.com'}
 # the source put a street address where these cities should be
 CITY_FIX = {'Klarna': 'Stockholm', 'Insurely': 'Stockholm', 'Fimento': 'Stockholm',
             'Wise Europe': 'Brussels', 'Mifundo': 'Tallinn', 'Scalable': 'Munich'}

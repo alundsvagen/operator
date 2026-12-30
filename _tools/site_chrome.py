@@ -102,6 +102,7 @@ def head(title, desc, path, ld, css=(), og_image=OG_DEFAULT, preconnect=(), dire
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/news.css">
+<script defer src="/analytics.js"></script>
 {pre}
 {links}
 <link rel="stylesheet" href="/site.css">

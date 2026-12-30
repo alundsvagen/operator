@@ -519,7 +519,7 @@ def build_trending():
 
   <section class="db-hero" aria-labelledby="db-title">
     <div class="wrap">
-      <h1 class="hero-title" id="db-title">Fintech Company Directory</h1>
+      <h1 class="hero-title" id="db-title">Fintech Directory</h1>
     </div>
   </section>
 

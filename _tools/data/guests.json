@@ -2,7 +2,7 @@
  "stockholm-growth-fintech": {
   "show": "Stockholm Growth and Fintech Podcast",
   "dek": "Leaders Across Europe Operating in the Financial Services Industry.",
-  "subscribers": 1568,
+  "subscribers": 1853,
   "listen_url": "https://stockholmgrowthfintech.substack.com/",
   "about_url": "https://theoperatornetwork.se/stockholm-growth-fintech-newsletter",
   "guests": [
@@ -54,15 +54,15 @@
   ],
   "stats": [
    [
-    "1,568",
+    "1,853",
     "subscribers"
    ],
    [
-    "96%",
+    "95%",
     "on a work email"
    ],
    [
-    "740",
+    "994",
     "organisations"
    ],
    [
@@ -78,6 +78,15 @@
   "listen_url": "https://belongingeconomy.substack.com/",
   "about_url": "https://theoperatornetwork.se/belonging-economy-podcast",
   "guests": [
+   {
+    "name": "Elisabeth Prager",
+    "company": "Mad Money Club",
+    "company_url": "https://madmoneyclub.com",
+    "episode": "Community starts at the dinner table",
+    "episode_url": "https://belongingeconomy.substack.com/",
+    "date": "2026-12-27",
+    "photo": ""
+   },
    {
     "name": "Charles Arvidsson",
     "company": "AI Club Nordics",
@@ -125,5 +134,5 @@
    ]
   ]
  },
- "stats_date": "7 December 2026"
+ "stats_date": "30 December 2026"
 }
